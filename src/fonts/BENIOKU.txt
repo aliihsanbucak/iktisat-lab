@@ -1,0 +1,9 @@
+Bu klasördeki yazı tipleri SIL Open Font License 1.1 ile lisanslıdır.
+
+libre-franklin-*.woff2   Libre Franklin  · Copyright (c) 2015, Impallari Type · OFL-LibreFranklin.txt
+source-serif-4-*.woff2   Source Serif 4  · Copyright 2014-2023 Adobe, Reserved Font Name "Source" · OFL-SourceSerif4.txt
+
+Dosyalar latin alt kümeleridir. Source Serif 4 dosyaları, ayrılmış adın kullanılmaması için
+sayfada "Lab Serif" aile adıyla tanımlanır. Lisans metinleri yazı tiplerinin resmî depolarından alındı:
+https://github.com/impallari/Libre-Franklin (OFL.txt)
+https://github.com/adobe-fonts/source-serif (LICENSE.md)

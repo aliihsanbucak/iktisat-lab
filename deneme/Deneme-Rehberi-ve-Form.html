@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>İktisat Lab — deneme rehberi ve geri bildirim formu</title>
+<style>
+:root {
+  --murekkep: #102239; --kagit: #e9f0f6; --mm-ince: #d5e2ee; --mm-kalin: #b8cde0;
+  --yazi: #14202f; --soluk: #56677c; --camgobegi: #60e2c0; --camgobegi-koyu: #1f6e9e;
+  --din: "Bahnschrift SemiCondensed", Bahnschrift, "DIN Alternate", "Arial Narrow", sans-serif;
+  --govde: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  font-family: var(--govde); color: var(--yazi); background: var(--kagit);
+}
+* { box-sizing: border-box; }
+body { margin: 0; line-height: 1.55;
+  background-image: linear-gradient(var(--mm-kalin) 1px, transparent 1px), linear-gradient(90deg, var(--mm-kalin) 1px, transparent 1px),
+    linear-gradient(var(--mm-ince) 1px, transparent 1px), linear-gradient(90deg, var(--mm-ince) 1px, transparent 1px);
+  background-size: 50px 50px, 50px 50px, 10px 10px, 10px 10px; }
+:focus-visible { outline: 2px solid var(--camgobegi-koyu); outline-offset: 2px; }
+header { background: var(--murekkep); color: #e6edf6; }
+header .ic { max-width: 860px; margin: 0 auto; padding: 26px 24px 22px; }
+header h1 { margin: 0; font-family: var(--din); font-size: 28px; letter-spacing: .02em; text-transform: uppercase; line-height: 1.1; }
+header p { margin: 6px 0 0; color: #93a6c0; }
+header .etiket { font-family: var(--din); font-size: 12.5px; letter-spacing: .22em; text-transform: uppercase; color: var(--camgobegi); }
+main { max-width: 860px; margin: 0 auto; padding: 24px 24px 60px; }
+.sayfa { background: #fff; box-shadow: 0 0 0 1px #c2d4e4, 0 18px 40px -22px rgba(18,33,58,.45); padding: 26px 30px; margin-bottom: 22px; }
+@media (max-width: 640px) { .sayfa { padding: 20px 18px; } main { padding: 16px 12px 48px; } }
+h2 { font-family: var(--din); font-size: 15px; letter-spacing: .16em; text-transform: uppercase; margin: 0 0 14px; display: flex; align-items: center; gap: 10px; }
+h2::after { content: ""; flex: 1; height: 1px; background: var(--mm-kalin); }
+h3 { font-size: 16px; margin: 22px 0 6px; display: flex; gap: 10px; align-items: baseline; }
+.no { display: inline-grid; place-items: center; min-width: 24px; height: 24px; border: 1.5px solid var(--camgobegi-koyu); color: var(--camgobegi-koyu); border-radius: 3px; font-family: var(--din); font-weight: 700; font-size: 13px; flex: none; }
+p, li { font-size: 14.5px; }
+.kutu { border-left: 3px solid var(--camgobegi-koyu); background: #f1f6fb; padding: 10px 14px; margin: 10px 0; font-size: 14px; }
+.kontrol { border-left-color: #1d6b45; background: #eef8f2; }
+.kontrol b:first-child { color: #1d6b45; }
+table.beklenen { border-collapse: collapse; margin: 6px 0; font-variant-numeric: tabular-nums; font-size: 14px; }
+table.beklenen td { border: 1px solid var(--mm-kalin); padding: 4px 10px; }
+table.beklenen td:last-child { text-align: right; font-weight: 600; }
+code { font-family: "Cascadia Mono", Consolas, monospace; font-size: 12.5px; background: #eef3f8; padding: 1px 5px; border-radius: 3px; }
+fieldset { border: 0; padding: 0; margin: 16px 0; }
+legend, .soru { font-weight: 600; font-size: 14.5px; margin-bottom: 6px; padding: 0; }
+.ipucu { font-weight: 400; color: var(--soluk); font-size: 13px; }
+.secenekler { display: flex; flex-wrap: wrap; gap: 6px 8px; }
+.secenekler label { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--mm-kalin); border-radius: 4px; padding: 5px 10px; font-size: 14px; cursor: pointer; background: #fff; }
+.secenekler label:has(input:checked) { border-color: var(--camgobegi-koyu); background: #e4f0fa; }
+.secenekler input { margin: 0; accent-color: var(--camgobegi-koyu); }
+textarea, input[type=text] { width: 100%; font: inherit; font-size: 14px; border: 1px solid var(--mm-kalin); border-radius: 4px; padding: 8px 10px; }
+textarea { min-height: 70px; resize: vertical; }
+.gorev-form { border-top: 1px dashed var(--mm-kalin); margin-top: 12px; padding-top: 4px; }
+.olcek { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; font-size: 13px; color: var(--soluk); }
+.olcek .secenekler label { min-width: 40px; justify-content: center; }
+.dugmeler { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 18px; }
+button { font: inherit; font-size: 14.5px; border-radius: 4px; padding: 10px 18px; cursor: pointer; border: 1px solid var(--mm-kalin); background: #fff; }
+button.birincil { background: var(--murekkep); color: #fff; border-color: var(--murekkep); font-weight: 650; }
+button.birincil:hover { background: #1c3256; }
+#durum { font-size: 13.5px; color: #1d6b45; }
+.kaydedildi { font-size: 12.5px; color: var(--soluk); }
+@media print {
+  body { background: #fff; } header { background: #fff; color: #000; } header p { color: #333; }
+  .sayfa { box-shadow: none; border: 1px solid #999; break-inside: avoid-page; } .dugmeler { display: none; }
+}
+</style>
+</head>
+<body>
+<header><div class="ic">
+  <div class="etiket">Deneme sürümü · 20 Aralık 2026</div>
+  <h1 style="display:flex;align-items:center;gap:12px;text-transform:none;margin:8px 0"><svg width="38" height="38" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" fill="none"><rect width="44" height="44" rx="11" fill="#60E2C0"/><path fill="#102239" d="M8 19h6v16H8zM18 9h6v20h12v6H18zM28 22l8-9v12h-8z"/><circle cx="11" cy="12" r="3.3" fill="#102239"/></svg>İktisat Lab · Deneme rehberi</h1>
+  <p>Yaklaşık 20 dakika. Bu sayfada hem görevler hem geri bildirim formu var; cevaplarınız yalnız sizin bilgisayarınızda tutulur.</p>
+</div></header>
+
+<main>
+<section class="sayfa">
+  <h2>Ne deniyoruz</h2>
+  <p><b>İktisat Lab</b>, EVDS ya da TÜİK'ten aldığınız aylık bir seriyi yapıştırıp yıllık, aylık, 12 aylık ortalama değişim, reel değer, baz değiştirme ve seri bağlama yapan; sonucu yayına hazır grafik, CSV ya da tablo olarak veren bir araç. Tarayıcıda, internetsiz çalışır; veriniz bilgisayarınızdan çıkmaz.</p>
+  <p>Hesaplar TÜİK'in tanımlarına göre yazıldı ve TÜİK'in yayımladığı 1.964 TÜFE oranıyla karşılaştırıldı (1.963'ü birebir aynı). Araç yapay zekâ araçlarıyla geliştirildi ve iki ayrı yapay zekâ aracına bağımsız olarak denetletildi. Yine de <b>en çok istediğimiz şey, yanlış bir sayı görürseniz bize söylemeniz.</b></p>
+  <div class="kutu"><b>Nasıl açılır:</b> Klasördeki <code>Iktisat-Lab.html</code> dosyasına çift tıklayın. Chrome, Edge ya da Firefox'ta açılır, kurulum gerekmez.</div>
+  <p class="ipucu">Formu doldururken cevaplarınız bu bilgisayarda otomatik saklanır; sayfayı kapatıp sonra devam edebilirsiniz. Bitirince en alttaki <b>"Cevaplarımı indir"</b> düğmesiyle bir metin dosyası alıp bize gönderin.</p>
+</section>
+
+<form id="form" class="sayfa" autocomplete="off">
+  <h2>Siz</h2>
+  <p class="ipucu">Adınızı yazmanız gerekmiyor. Yalnız aracın kimin işine yaradığını anlamak için soruyoruz.</p>
+  <fieldset>
+    <legend>Ne iş yapıyorsunuz?</legend>
+    <div class="secenekler">
+      <label><input type="radio" name="rol" value="Akademisyen"> Akademisyen</label>
+      <label><input type="radio" name="rol" value="Lisansüstü öğrenci"> Lisansüstü öğrenci</label>
+      <label><input type="radio" name="rol" value="Lisans öğrencisi"> Lisans öğrencisi</label>
+      <label><input type="radio" name="rol" value="Kamu kurumu"> Kamu kurumu</label>
+      <label><input type="radio" name="rol" value="Özel sektör / finans"> Özel sektör / finans</label>
+      <label><input type="radio" name="rol" value="Gazeteci / yazar"> Gazeteci / yazar</label>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Seri hesaplarını genelde neyle yapıyorsunuz? <span class="ipucu">birden çok seçebilirsiniz</span></legend>
+    <div class="secenekler">
+      <label><input type="checkbox" name="arac" value="Excel"> Excel</label>
+      <label><input type="checkbox" name="arac" value="EViews"> EViews</label>
+      <label><input type="checkbox" name="arac" value="Stata"> Stata</label>
+      <label><input type="checkbox" name="arac" value="R"> R</label>
+      <label><input type="checkbox" name="arac" value="Python"> Python</label>
+      <label><input type="checkbox" name="arac" value="EVDS'nin kendi araçları"> EVDS'nin kendi araçları</label>
+      <label><input type="checkbox" name="arac" value="Hazır tablo kullanıyorum"> Hazır tablo kullanıyorum</label>
+    </div>
+  </fieldset>
+
+  <h2 style="margin-top:28px">Görevler</h2>
+  <p>Beş görev var. Her görevin altında iki kısa soru bulunuyor. Bir görevde takılırsanız <b>orada bırakıp bize nerede takıldığınızı yazmanız</b> da çok değerli; çözmeye uğraşmanız gerekmiyor.</p>
+  <div class="kutu"><b>Takılırsanız:</b> Araçta sol üstte <b>"Nasıl kullanılır?"</b> düğmesi var. Altı hazır örnek, ayarları sizin yerinize yapıp hangi adımı attığını yazıyor; altında adım adım bir rehber de var. Önce kendiniz denemenizi, gerekirse oraya bakmanızı rica ederiz.</div>
+  <div class="kutu"><b>Birim uyarısı normaldir:</b> Araç, birimi farklı serileri (ör. % ile TL) aynı grafiğe koymaz, çünkü iki ölçek tek eksende yanıltır. Görevler arasında bu uyarıyı görürseniz <b>"Grafiği bu seriyle yeniden başlat"</b>a basın.</div>
+
+  <h3><span class="no">1</span>Hazır TÜFE ile dört oranı bulun</h3>
+  <p>Önce <b>Seri Atölyesi</b> sekmesini açın. Telefonda “Veri ve hesaplama” düğmesine dokunun. Araçta <b>"Resmî seri"</b> kutusunda <b>TÜFE (genel)</b> seçiliyken <b>"Yükle"</b>ye basın. "Ne hesaplayalım?" bölümünde (ya da "Hızlı" düğmeleriyle) sırayla şu dört işlemi seçip <b>"Hesapla ve grafiğe ekle"</b>ye basın: Aylık %, Yıllık %, Önceki yılın Aralık ayına göre %, 12 aylık ortalamalara göre %. Grafiğin altındaki <b>"Okuma notu"</b>nda ve <b>"Tablo görünümü"</b>nde Kasım 2026 değerlerine bakın. Okuma notundaki taslak cümleyi de okuyun: raporunuza koyar mıydınız?</p>
+  <div class="kutu kontrol"><b>Doğru sonuç</b> (TÜİK, Kasım 2026 TÜFE bülteni):
+    <table class="beklenen">
+      <tr><td>Aylık</td><td>%1,11</td></tr>
+      <tr><td>Yıllık</td><td>%30,08</td></tr>
+      <tr><td>Önceki yılın Aralık ayına göre</td><td>%28,94</td></tr>
+      <tr><td>12 aylık ortalamalara göre</td><td>%31,13</td></tr>
+    </table>
+    <span class="ipucu">Not: Aynı grafiğe en fazla 4 seri girer; dördü de % olduğu için yan yana durabilir.</span>
+  </div>
+  <div class="gorev-form">
+    <fieldset><legend>Dört sonuç bu tabloyla aynı mı?</legend>
+      <div class="secenekler">
+        <label><input type="radio" name="g1_sonuc" value="Dördü de aynı"> Dördü de aynı</label>
+        <label><input type="radio" name="g1_sonuc" value="Biri ya da birkaçı farklı"> Biri ya da birkaçı farklı</label>
+        <label><input type="radio" name="g1_sonuc" value="Bulamadım / yapamadım"> Bulamadım / yapamadım</label>
+      </div></fieldset>
+    <label class="soru" for="g1_not">Farklıysa hangisi, ne çıktı? Takıldıysanız nerede? <span class="ipucu">boş bırakabilirsiniz</span></label>
+    <textarea id="g1_not" name="g1_not"></textarea>
+  </div>
+
+  <h3><span class="no">2</span>Kendi serinizi getirin</h3>
+  <p>İşinizde kullandığınız <b>aylık ya da çeyreklik</b> bir seriyi EVDS, TÜİK ya da kendi Excel dosyanızdan kopyalayıp aracın "Veriyi getir" kutusuna yapıştırın (ilk sütun tarih, yanında bir ya da birkaç seri). <b>"Oku"</b>ya basın. Araç okuduğu ilk ve son satırları gösterir. Çeyrekler 2024-Q1, 2024 I, I. Çeyrek 2024 gibi yazılabilir.</p>
+  <div class="kutu kontrol"><b>Kontrol:</b> Ön izlemedeki sayılar sizin tablonuzdakilerle aynı mı? Özellikle ondalık ve binlik ayırıcılara bakın (ör. 1.234,56 doğru okunmuş mu). Araç emin olamadığında sarı bir uyarı gösterir.</div>
+  <div class="gorev-form">
+    <fieldset><legend>Sayılar doğru okundu mu?</legend>
+      <div class="secenekler">
+        <label><input type="radio" name="g2_sonuc" value="Evet, ilk denemede"> Evet, ilk denemede</label>
+        <label><input type="radio" name="g2_sonuc" value="Ayırıcıyı elle seçince doğru oldu"> Ayırıcıyı elle seçince doğru oldu</label>
+        <label><input type="radio" name="g2_sonuc" value="Hayır, yanlış okudu"> Hayır, yanlış okudu</label>
+        <label><input type="radio" name="g2_sonuc" value="Okuyamadı / hata verdi"> Okuyamadı / hata verdi</label>
+      </div></fieldset>
+    <label class="soru" for="g2_kaynak">Hangi seriyi denediniz ve nereden aldınız? <span class="ipucu">ör. "EVDS, dolar kuru, aylık ortalama"</span></label>
+    <input type="text" id="g2_kaynak" name="g2_kaynak">
+    <label class="soru" for="g2_not" style="margin-top:10px;display:block">Yanlış okuduysa: tablodaki değer neydi, araç ne gösterdi? Mümkünse tarih sütunu biçimini de yazın.</label>
+    <textarea id="g2_not" name="g2_not"></textarea>
+  </div>
+
+  <h3><span class="no">3</span>Reel değere çevirin</h3>
+  <p>TL cinsinden bir seriniz varsa (ücret, kredi, harcama, fiyat) "Serinin birimi" kutusuna <code>TL</code> yazın, işlem olarak <b>"Reel değer"</b>i seçin. Fiyat endeksi olarak yerleşik TÜFE'yi bırakın; "Hangi dönemin fiyatlarıyla?" kutusunda <b>son ayı</b> seçip hesaplayın. TL seriniz yoksa bu görevi atlayabilirsiniz.</p>
+  <div class="kutu kontrol"><b>Kontrol:</b> Son ayın (Kasım 2026) fiyatlarıyla hesapladığınız için, <b>Kasım 2026'da reel değer nominal değere eşit</b> olmalı; geçmiş aylarda nominalden büyük çıkmalı (ör. Kasım 2025'teki 1.000 TL, Kasım 2026 fiyatlarıyla 1.300,82 TL). Seriniz Kasım 2026'dan önce bitiyorsa "Hangi dönemin fiyatlarıyla?" kutusundan serinizin son ayını seçin; eşitlik o ayda görünür. Ham seriyi de grafiğe ekleyip ("Seriyi olduğu gibi göster") iki çizgiyi karşılaştırabilirsiniz.</div>
+  <div class="gorev-form">
+    <fieldset><legend>Sonuç beklediğiniz gibi mi?</legend>
+      <div class="secenekler">
+        <label><input type="radio" name="g3_sonuc" value="Evet"> Evet</label>
+        <label><input type="radio" name="g3_sonuc" value="Hayır, tuhaf"> Hayır, tuhaf</label>
+        <label><input type="radio" name="g3_sonuc" value="Yapamadım"> Yapamadım</label>
+        <label><input type="radio" name="g3_sonuc" value="Atladım (TL seri yok)"> Atladım</label>
+      </div></fieldset>
+    <label class="soru" for="g3_not">Not <span class="ipucu">boş bırakabilirsiniz</span></label>
+    <textarea id="g3_not" name="g3_not"></textarea>
+  </div>
+
+  <h3><span class="no">4</span>Baz yılını değiştirin</h3>
+  <p>Örnek TÜFE'yi (ya da kendi endeksinizi) seçin, işlem olarak <b>"Baz değiştir"</b>, baz olarak <b>"Bir yılın ortalaması"</b> ve <b>2020</b>'yi seçip hesaplayın. Sonra soldaki "Grafikteki seriler" listesinde yeni serinin yanındaki <b>"girdi yap"</b> düğmesine basın ve bu yeni serinin <b>Yıllık %</b> değişimini hesaplayın.</p>
+  <div class="kutu kontrol"><b>Kontrol:</b> 2020'nin 12 ayının ortalaması 100 olmalı (tabloda 2020 aylarına bakarak kabaca görebilirsiniz). <b>Baz değiştirmek oranları değiştirmez:</b> yeni serinin yıllık değişimi, 1. görevdeki yıllık değişimle aynı çıkmalı (Kasım 2026: %30,08).</div>
+  <div class="gorev-form">
+    <fieldset><legend>Yıllık değişim 1. görevdekiyle aynı mı?</legend>
+      <div class="secenekler">
+        <label><input type="radio" name="g4_sonuc" value="Aynı"> Aynı</label>
+        <label><input type="radio" name="g4_sonuc" value="Farklı"> Farklı</label>
+        <label><input type="radio" name="g4_sonuc" value="Yapamadım"> Yapamadım</label>
+      </div></fieldset>
+    <label class="soru" for="g4_not">Not <span class="ipucu">boş bırakabilirsiniz</span></label>
+    <textarea id="g4_not" name="g4_not"></textarea>
+  </div>
+
+  <h3><span class="no">5</span>Grafiği işinizde kullanın</h3>
+  <p>Beğendiğiniz bir grafiğe başlık ve kaynak satırı yazın. <b>PNG indir</b> ile indirip bir Word belgesine ya da sunuma koyun; <b>CSV (Excel)</b> ile indirip Excel'de açın.</p>
+  <div class="kutu kontrol"><b>Kontrol:</b> PNG keskin mi, yazılar okunuyor mu? CSV Excel'de sütunlara doğru ayrılıyor ve sayılar sayı olarak (sola değil sağa yaslı) görünüyor mu?</div>
+  <div class="gorev-form">
+    <fieldset><legend>Grafik bir rapora ya da sunuma olduğu gibi konabilir mi?</legend>
+      <div class="olcek"><span>Hiç</span>
+        <div class="secenekler">
+          <label><input type="radio" name="g5_grafik" value="1"> 1</label><label><input type="radio" name="g5_grafik" value="2"> 2</label>
+          <label><input type="radio" name="g5_grafik" value="3"> 3</label><label><input type="radio" name="g5_grafik" value="4"> 4</label>
+          <label><input type="radio" name="g5_grafik" value="5"> 5</label>
+        </div><span>Olduğu gibi konur</span></div></fieldset>
+    <fieldset><legend>CSV Excel'de düzgün açıldı mı?</legend>
+      <div class="secenekler">
+        <label><input type="radio" name="g5_csv" value="Evet"> Evet</label>
+        <label><input type="radio" name="g5_csv" value="Sütunlar karıştı"> Sütunlar karıştı</label>
+        <label><input type="radio" name="g5_csv" value="Sayılar metin oldu"> Sayılar metin oldu</label>
+        <label><input type="radio" name="g5_csv" value="Türkçe harfler bozuldu"> Türkçe harfler bozuldu</label>
+        <label><input type="radio" name="g5_csv" value="Denemedim"> Denemedim</label>
+      </div></fieldset>
+    <label class="soru" for="g5_not">Grafikte değiştirmek istediğiniz bir şey var mı?</label>
+    <textarea id="g5_not" name="g5_not"></textarea>
+  </div>
+
+  <h2 style="margin-top:30px">Genel</h2>
+  <fieldset><legend>Araçta <b>yanlış bir sayı</b> ya da yanlış bir tanım gördünüz mü?</legend>
+    <div class="secenekler">
+      <label><input type="radio" name="yanlis" value="Hayır"> Hayır</label>
+      <label><input type="radio" name="yanlis" value="Evet"> Evet</label>
+      <label><input type="radio" name="yanlis" value="Emin değilim"> Emin değilim</label>
+    </div></fieldset>
+  <label class="soru" for="yanlis_not">Evetse ya da emin değilseniz: hangi seri, hangi işlem, hangi ay, ne çıktı, ne olmalıydı?</label>
+  <textarea id="yanlis_not" name="yanlis_not"></textarea>
+
+  <fieldset><legend>Bu aracı işinizde kullanır mıydınız?</legend>
+    <div class="olcek"><span>Hayır</span>
+      <div class="secenekler">
+        <label><input type="radio" name="kullanim" value="1"> 1</label><label><input type="radio" name="kullanim" value="2"> 2</label>
+        <label><input type="radio" name="kullanim" value="3"> 3</label><label><input type="radio" name="kullanim" value="4"> 4</label>
+        <label><input type="radio" name="kullanim" value="5"> 5</label>
+      </div><span>Kesinlikle</span></div></fieldset>
+  <label class="soru" for="yerine">Kullanırsanız şu an hangi işin yerine geçer? <span class="ipucu">ör. "Excel'de yıllık değişim formülü yazmak"</span></label>
+  <input type="text" id="yerine" name="yerine">
+
+  <label class="soru" for="eksik" style="margin-top:14px;display:block">Eksik bulduğunuz en önemli özellik ne? <span class="ipucu">tek bir şey seçmeniz gerekse</span></label>
+  <textarea id="eksik" name="eksik"></textarea>
+
+  <label class="soru" for="kafa" style="margin-top:14px;display:block">Kafanızı karıştıran bir yer, adı ya da açıklaması anlaşılmayan bir düğme oldu mu?</label>
+  <textarea id="kafa" name="kafa"></textarea>
+
+  <fieldset style="margin-top:14px"><legend>"Nasıl kullanılır?" bölümüne baktınız mı, işinize yaradı mı?</legend>
+    <div class="secenekler">
+      <label><input type="radio" name="rehber" value="Bakmadım"> Bakmadım</label>
+      <label><input type="radio" name="rehber" value="Baktım, yaradı"> Baktım, yaradı</label>
+      <label><input type="radio" name="rehber" value="Baktım, yetmedi"> Baktım, yetmedi</label>
+    </div></fieldset>
+  <label class="soru" for="rehber_not">Hangi örnek ya da açıklama eksikti?</label>
+  <input type="text" id="rehber_not" name="rehber_not">
+
+  <label class="soru" for="sure" style="margin-top:14px;display:block">Bu deneme yaklaşık kaç dakikanızı aldı?</label>
+  <input type="text" id="sure" name="sure" style="max-width:160px">
+
+  <fieldset><legend>Geri bildiriminizden bir cümleyi, adınızı anmadan aracın tanıtımında kullanabilir miyiz?</legend>
+    <div class="secenekler">
+      <label><input type="radio" name="izin" value="Evet, adsız"> Evet, adsız</label>
+      <label><input type="radio" name="izin" value="Hayır"> Hayır</label>
+    </div></fieldset>
+
+  <div class="dugmeler">
+    <button type="button" class="birincil" id="btnIndir">Cevaplarımı indir</button>
+    <button type="button" id="btnKopya">Panoya kopyala</button>
+    <button type="button" id="btnYazdir">Yazdır</button>
+    <span id="durum" aria-live="polite"></span>
+  </div>
+  <p class="kaydedildi" id="kayitNotu">Cevaplar bu bilgisayarda otomatik saklanıyor.</p>
+</form>
+
+<section class="sayfa">
+  <h2>Teşekkürler</h2>
+  <p>İndirdiğiniz <code>iktisat-lab-geri-bildirim.txt</code> dosyasını, bu paketi size gönderen kişiye e-posta ya da mesajla iletmeniz yeterli. Ekran görüntüsü eklemek, özellikle yanlış bir sayı gördüyseniz, çok işimize yarar.</p>
+</section>
+</main>
+
+<script>
+(function () {
+  const form = document.getElementById("form");
+  const ANAHTAR = "seri-atolyesi-deneme-v1";
+  const durum = document.getElementById("durum");
+
+  // Otomatik saklama (yalnız bu bilgisayarın tarayıcısında)
+  function topla() {
+    const v = {};
+    for (const el of form.elements) {
+      if (!el.name) continue;
+      if (el.type === "radio") { if (el.checked) v[el.name] = el.value; }
+      else if (el.type === "checkbox") { if (el.checked) (v[el.name] = v[el.name] || []).push(el.value); }
+      else v[el.name] = el.value;
+    }
+    return v;
+  }
+  function sakla() { try { localStorage.setItem(ANAHTAR, JSON.stringify(topla())); } catch (e) {} }
+  function geriYukle() {
+    let v; try { v = JSON.parse(localStorage.getItem(ANAHTAR) || "null"); } catch (e) { v = null; }
+    if (!v) return;
+    for (const el of form.elements) {
+      if (!el.name || !(el.name in v)) continue;
+      if (el.type === "radio") el.checked = v[el.name] === el.value;
+      else if (el.type === "checkbox") el.checked = (v[el.name] || []).includes(el.value);
+      else el.value = v[el.name];
+    }
+  }
+  form.addEventListener("input", sakla);
+  form.addEventListener("change", sakla);
+  geriYukle();
+
+  const BASLIK = {
+    rol: "Rol", arac: "Kullandığı araçlar",
+    g1_sonuc: "Görev 1 (TÜFE oranları) sonuç", g1_not: "Görev 1 not",
+    g2_sonuc: "Görev 2 (kendi serisi) okuma", g2_kaynak: "Görev 2 seri ve kaynak", g2_not: "Görev 2 not",
+    g3_sonuc: "Görev 3 (reel değer) sonuç", g3_not: "Görev 3 not",
+    g4_sonuc: "Görev 4 (baz değiştirme) sonuç", g4_not: "Görev 4 not",
+    g5_grafik: "Görev 5 grafik yayına uygun (1-5)", g5_csv: "Görev 5 CSV", g5_not: "Görev 5 not",
+    yanlis: "Yanlış sayı/tanım gördü mü", yanlis_not: "Yanlış sayı ayrıntısı",
+    kullanim: "Kullanır mıydı (1-5)", yerine: "Hangi işin yerine geçer", eksik: "En önemli eksik",
+    kafa: "Kafa karıştıran yer", rehber: "Örnekler/rehber", rehber_not: "Eksik örnek", sure: "Süre (dk)", izin: "Tanıtımda adsız alıntı izni",
+  };
+  function metin() {
+    const v = topla();
+    const satir = ["İktisat Lab — deneme geri bildirimi", "Form sürümü: v3 (19 Aralık 2026)", "Tarih: " + new Date().toLocaleString("tr-TR"), ""];
+    for (const [k, ad] of Object.entries(BASLIK)) {
+      let x = v[k]; if (Array.isArray(x)) x = x.join(", ");
+      satir.push(ad + ": " + (x && String(x).trim() ? String(x).trim() : "—"));
+    }
+    return satir.join("\r\n");
+  }
+  document.getElementById("btnIndir").addEventListener("click", () => {
+    const b = new Blob(["\ufeff" + metin()], { type: "text/plain;charset=utf-8" });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "iktisat-lab-geri-bildirim.txt";
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    durum.textContent = "iktisat-lab-geri-bildirim.txt indirildi.";
+  });
+  document.getElementById("btnKopya").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(metin()); durum.textContent = "Panoya kopyalandı; e-postaya yapıştırabilirsiniz."; }
+    catch (e) { durum.textContent = "Kopyalanamadı; \"Cevaplarımı indir\"i kullanın."; }
+  });
+  document.getElementById("btnYazdir").addEventListener("click", () => window.print());
+})();
+</script>
+</body>
+</html>

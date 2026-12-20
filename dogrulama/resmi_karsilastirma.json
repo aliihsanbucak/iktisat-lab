@@ -1,0 +1,38 @@
+{
+ "ozet": {
+  "aylik": {
+   "karsilastirilan": 262,
+   "birebir": 261,
+   "fark_001": 1,
+   "fark_buyuk": 0
+  },
+  "aralik": {
+   "karsilastirilan": 251,
+   "birebir": 251,
+   "fark_001": 0,
+   "fark_buyuk": 0
+  },
+  "yillik": {
+   "karsilastirilan": 251,
+   "birebir": 251,
+   "fark_001": 0,
+   "fark_buyuk": 0
+  },
+  "ort12": {
+   "karsilastirilan": 240,
+   "birebir": 240,
+   "fark_001": 0,
+   "fark_buyuk": 0
+  }
+ },
+ "farklar": [
+  {
+   "oran": "aylik",
+   "donem": "2012-04",
+   "tuik": 1.52,
+   "arac": 1.51,
+   "ham": 1.5149992274473112,
+   "fark_yuzde_puan": -0.01
+  }
+ ]
+}

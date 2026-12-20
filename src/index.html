@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>İktisat Lab · Ekonomik veri ve analiz</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2044%2044%22%20fill%3D%22none%22%3E%3Crect%20width%3D%2244%22%20height%3D%2244%22%20rx%3D%2211%22%20fill%3D%22%2360E2C0%22%2F%3E%3Cpath%20fill%3D%22%23102239%22%20d%3D%22M8%2019h6v16H8zM18%209h6v20h12v6H18zM28%2022l8-9v12h-8z%22%2F%3E%3Ccircle%20cx%3D%2211%22%20cy%3D%2212%22%20r%3D%223.3%22%20fill%3D%22%23102239%22%2F%3E%3C%2Fsvg%3E">
+<meta name="description" content="EVDS veya TÜİK serisini yapıştırın; yıllık, aylık, 12 aylık ortalama değişim, reel değer, baz değiştirme ve seri bağlama yapın; yayına hazır grafik indirin. Veri tarayıcıdan çıkmaz.">
+<style>/*STIL*/</style>
+</head>
+<body>
+<nav class="gorunum" aria-label="Çalışma alanı">
+    <button id="imza" translate="no" aria-label="İktisat Lab ana sayfa"><!--LOGO--><span>İktisat <em>Lab</em></span></button>
+    <button id="btnAna" aria-pressed="true">Genel bakış</button>
+    <button id="btnKesit" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20V9h4v11zM10 20V4h4v16zM17 20V12h4v8z"/></svg>Enflasyon</button>
+    <button id="btnAtolye" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M6 15l5-6 4 3 6-8"/></svg>Seri Atölyesi</button>
+    <button id="btnLab" aria-pressed="false">Karşılaştır</button>
+    <button id="btnAnaliz" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18M7 2v6M16 9v6M9 16v6"/></svg>Analiz</button>
+    <button id="btnBastan" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M4 10a8.5 8.5 0 1 1 1 7"/></svg>Baştan başla</button>
+    <button id="btnAlan" title="Çalışmalarım" aria-label="Çalışmalarım" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4q0-1 1-1h12q1 0 1 1v17l-7-5-7 5z" stroke-linejoin="round"/></svg><span>Alanım</span></button>
+    <button id="btnSoz" title="Ekonomi sözlüğü (6)" aria-label="Ekonomi sözlüğü" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 6C9 4 6 4 2 4v15c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2v15"/></svg></button>
+    <button id="btnDil" hidden>EN</button>
+    <button id="tema" class="simge" aria-label="Koyu tema" aria-pressed="false" title="Koyu tema (T)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg></button>
+    <button id="tam" class="simge" title="Tam ekran (F)" aria-label="Tam ekran" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></button>
+  </nav>
+<main id="ana" aria-label="İktisat Lab genel bakış">
+  <div class="ana-ic">
+    <header class="ana-bas">
+      <div><div class="ana-ust">TÜRKİYE &nbsp; / &nbsp; YILLIK DEĞİŞİM</div>
+        <h1>Ekonomiye genel bakış</h1></div>
+      <div class="lab-butonlar"><button id="panoAc">Panoyu düzenle</button><button id="veriAc">Seri Atölyesi’ni aç <span aria-hidden="true">↗</span></button></div>
+    </header>
+    <div id="anaFavori" hidden></div>
+    <div id="anaKart" role="group" aria-label="Grafikte gösterilecek yıllık değişim"></div>
+    <div class="ana-orta">
+      <section class="ana-graf">
+        <header><h2 id="anaAd"></h2><div id="anaSure" role="group" aria-label="Grafik aralığı"></div></header>
+        <div id="anaDeger"></div>
+        <div id="anaCiz" tabindex="0" role="group" aria-label="Geçmiş değerler için sağ ve sol ok tuşlarını kullan"></div>
+        <footer><span id="anaDonem"></span><button id="anaDetay"></button></footer>
+      </section>
+      <section class="ana-arac"><h2>Analiz araçları</h2>
+        <button data-arac="makroPanel"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 20h18M5 17V9m5 8V4m5 13v-6m5 6V7"/></svg><span>Makro görünüm<small>Fiyatlar ve büyüme</small></span><i aria-hidden="true">›</i></button>
+        <button data-arac="yolPanel"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 18l6-7 5 2 7-9M9 11l6 6 6 1M9 11l5-5 6 2"/></svg><span>Enflasyon senaryoları<small>12 aylık üç senaryoyu karşılaştır</small></span><i aria-hidden="true">›</i></button>
+        <button data-arac="istatPanel"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 4h16v16H4zM4 12h16M12 4v16M8 8h.1M16 16h.1"/></svg><span>Seri istatistikleri<small>Korelasyon, büyüme ve oynaklık</small></span><i aria-hidden="true">›</i></button>
+        <button data-arac="faizPanel"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 19L19 5M9 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0M19 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0"/></svg><span>Reel faiz<small>Beklenen ve gerçekleşen getiri</small></span><i aria-hidden="true">›</i></button>
+        <button data-arac="ucretPanel"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16v13H4zM4 7l13-4v4M20 11h-6v5h6M17 13.5h.1"/></svg><span>Reel ücret<small>Alım gücündeki değişim</small></span><i aria-hidden="true">›</i></button>
+      </section>
+    </div>
+    <details id="veriDurumu">
+      <summary>Ekonomik takvim ve kaynaklar <span id="siradaki"></span></summary>
+      <section aria-label="Ekonomik takvim">
+        <div class="tkSec">
+          <select id="tkZaman" aria-label="Tarih aralığı"><option value="gelecek">Bugün ve sonrası</option><option value="gecmis">Geçmiş tarihler</option><option value="veri">Yüklü bültenler</option><option value="hepsi">Tüm tarihler</option></select>
+          <select id="tkKurum" aria-label="Kurum"><option value="">Tüm kurumlar</option><option>TÜİK</option><option>TCMB</option></select>
+          <select id="tkAy" aria-label="Ay"><option value="">Tüm aylar</option></select>
+          <button id="tkSifir">Filtreleri temizle</button>
+        </div>
+        <p id="tkSay" role="status"></p>
+        <div id="tkListe"><!--BULTENLER--></div>
+        <p>Bu takvim çevrimdışı çalışır. Planlanan tarihler değişebilir. Tarihin geçmesi verinin yüklendiği anlamına gelmez. Kaynak bağlantıları internet gerektirir.</p>
+      </section>
+    </details>
+    <footer class="ana-alt"><span id="anaKaynak"></span><span><i class="nokta"></i>Çevrimdışı çalışır · Verin cihazında kalır</span></footer>
+    <p class="yasal">İktisat Lab bağımsız bir araçtır; TÜİK ve TCMB ile bağlantılı değildir. Veriler bu kurumların yayımlarından kaynak gösterilerek alınmıştır. Yatırım tavsiyesi değildir ve resmî istatistik yerine geçmez. Resmî rakam için kaynak bülteni esas alın. Araç veri toplamaz, hiçbir yere göndermez.</p>
+  </div>
+</main>
+<!--LAB-->
+<div class="duzen" id="calisma" hidden>
+
+<aside id="alet" class="alet" aria-label="Kontroller">
+  <header class="marka">
+    <h1><span class="marka-ad">Veri paneli</span><span class="marka-alt">Excel, EVDS ve TÜİK serileri</span></h1>
+    <p class="gizlilik"><span class="nokta" aria-hidden="true"></span>Çevrimdışı · Verin bu cihazda kalır</p>
+    <button type="button" id="btnRehber" class="rehber-bag">Nasıl kullanılır?</button>
+    <p id="oturumNot" class="oturum-not" role="status" hidden></p>
+    <button id="panelAc" class="ikincil" aria-expanded="false">Veri ve hesaplama</button>
+  </header>
+
+  <section class="adim">
+    <h2><span class="no">1</span>Veriyi getir</h2>
+    <label for="girdi" class="etiket">Tabloyu buraya yapıştır <span class="ipucu">İlk sütunda tarih, yanında seriler.</span></label>
+    <textarea id="girdi" rows="6" spellcheck="false" aria-describedby="girdiKisa" placeholder="Tarih&#9;TÜFE&#10;2025-01&#9;88,58&#10;2025-02&#9;90,59&#10;…"></textarea>
+    <div class="satir">
+      <button type="button" id="btnOku" class="birincil">Oku</button>
+      <label class="dugme-ikincil" for="dosya">Dosya seç<input type="file" id="dosya" accept=".xlsx,.csv,.txt,.tsv" hidden></label>
+    </div>
+    <p class="ipucu" id="dosyaNot" role="status">Excel (.xlsx), CSV veya metin</p>
+    <div id="excelSec" hidden>
+      <label for="excelSayfa">Çalışma sayfası</label><select id="excelSayfa"></select>
+      <label for="excelSatir">İlk satır (başlık dahil)</label><input type="number" min="1" id="excelSatir" value="1">
+      <button class="ikincil genis" id="excelAktar">Sayfayı oku</button>
+    </div>
+    <label for="resmiSeri" class="etiket">Resmî seri</label>
+    <div class="satir resmi-secim">
+      <select id="resmiSeri" aria-describedby="resmiNot">
+        <option value="tufe">TÜFE (genel)</option>
+        <option value="cekirdek">TÜFE, B ve C (çekirdek)</option>
+        <option value="yiufe">Yİ-ÜFE (2003=100)</option>
+        <option value="tufe_yiufe">TÜFE ve Yİ-ÜFE</option>
+        <option value="gruplar">TÜFE ana harcama grupları (13 grup)</option>
+        <option value="ma">Mevsimsellikten arındırılmış aylık % (genel, B, C)</option>
+      </select>
+      <button type="button" id="btnResmiYukle" class="ikincil">Yükle</button>
+    </div>
+    <p id="resmiNot" class="uyari" role="status" hidden></p>
+    <p id="girdiKisa" class="ipucu kisa-tus"><kbd>Ctrl</kbd> + <kbd>Enter</kbd> da okur.</p>
+    <div class="satir kucuk">
+      <label for="ondalik">Ondalık ayırıcı</label>
+      <select id="ondalik">
+        <option value="otomatik">Otomatik</option>
+        <option value="virgul">Virgül (1.234,56)</option>
+        <option value="nokta">Nokta (1,234.56)</option>
+      </select>
+    </div>
+    <button type="button" class="ikincil genis" id="btnVeriIstatistik" hidden>Tabloyu istatistikte incele ↗</button>
+    <button id="btnTabloLab" class="ikincil genis" hidden>Tablomu karşılaştır ↗</button>
+    <div id="okumaOzet" class="ozet" aria-live="polite"></div>
+  </section>
+
+  <section class="adim hazir"><h2>Hazır analizler</h2>
+<button data-ornek="manset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-7 5 4 7-10M15 4h6v6"/></svg>Manşet enflasyon<span>↗</span></button><button data-ornek="cekirdek"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18M3 12h13M3 17h8"/></svg>TÜFE, B ve C<span>↗</span></button><button data-ornek="alim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4zM9 12h6M12 9v6"/></svg>1.000 TL’nin alım gücü<span>↗</span></button>
+</section>
+  <section class="adim" id="adimIslem" hidden>
+    <h2><span class="no">2</span>Ne hesaplayalım?</h2>
+    <div class="kisayol" role="group" aria-label="Sık yapılan hesaplar">
+      <span class="kisayol-ad">Hızlı</span>
+      <button type="button" data-hizli="yillik">Yıllık %</button><button type="button" data-hizli="aylik">Aylık %</button><button type="button" data-hizli="aralik">Yılbaşından beri %</button><button type="button" data-hizli="ort12">12 ay ort. %</button>
+    </div>
+    <div class="alan">
+      <label for="seriSec">Seri</label>
+      <select id="seriSec"></select>
+    </div>
+    <div class="alan">
+      <label for="birim">Serinin birimi</label>
+      <input id="birim" type="text" value="Endeks" list="birimler">
+      <datalist id="birimler"><option value="Endeks"><option value="TL"><option value="Milyon TL"><option value="ABD doları"><option value="Kişi"><option value="%"></datalist>
+    </div>
+    <div class="alan">
+      <label for="islem">İşlem</label>
+      <select id="islem">
+        <option value="ham">Seriyi olduğu gibi göster</option>
+        <optgroup label="Değişim oranları">
+          <option value="yillik">Yıllık % (önceki yılın aynı ayına göre)</option>
+          <option value="aylik">Aylık % (önceki aya göre)</option>
+          <option value="aralik">Önceki yılın Aralık ayına göre %</option>
+          <option value="ort12">12 aylık ortalamalara göre %</option>
+          <option value="birikimli">Birikimli % (bir dönemden bu yana)</option>
+        </optgroup>
+        <optgroup label="Seviye">
+          <option value="reel">Reel değer (enflasyondan arındır)</option>
+          <option value="baz">Baz değiştir (seçilen dönem = 100)</option>
+          <option value="ho">Hareketli ortalama</option>
+          <option value="zincir">İki seriyi bağla (eski baz + yeni baz)</option>
+        </optgroup>
+      </select>
+    </div>
+    <p id="aciklama" class="aciklama"></p>
+    <div id="parametreler"></div>
+    <p id="formul" class="formul"></p>
+    <button type="button" id="btnHesapla" class="birincil genis">Hesapla ve grafiğe ekle</button>
+    <div id="islemMesaj" class="mesaj" aria-live="polite"></div>
+  </section>
+
+  <section class="adim" id="adimListe" hidden>
+    <h2><span class="no">3</span>Grafikteki seriler</h2>
+    <ol id="liste" class="liste"></ol>
+    <p class="ipucu">En fazla dört seri, hepsi aynı birimde ve sıklıkta. İki ayrı ölçek tek eksende okuru yanıltır.</p>
+  </section>
+</aside>
+
+<main class="masa" aria-label="Analiz ve grafik">
+
+    <button class="simge" id="daralt" title="Veri panelini aç veya kapat" aria-label="Veri paneli" aria-expanded="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3zM9 4v16"/></svg> Veri paneli</button>
+  <section id="analiz" hidden aria-label="Ekonomik analizler">
+    <div class="analiz-menu" role="group" aria-label="Hesap seç">
+      <button data-hesap="makroPanel" aria-pressed="false">Makro görünüm</button>
+      <button id="btnModelGit">Ekonometri ↗</button>
+      <button data-hesap="istatPanel" aria-pressed="false">İstatistik</button>
+      <button data-hesap="bazPanel" aria-pressed="true">Baz etkisi</button>
+      <button data-hesap="yolPanel" aria-pressed="false">Enflasyon senaryoları</button>
+      <button data-hesap="faizPanel" aria-pressed="false">Reel faiz</button>
+      <button data-hesap="payPanel" aria-pressed="false">Yayılım</button>
+      <button data-hesap="ucretPanel" aria-pressed="false">Reel ücret</button>
+    </div>
+    <div id="makroPanel" hidden>
+      <h2>Türkiye ekonomisi</h2>
+      <p>Fiyatlar ve ekonomik büyüme · Gömülü TÜİK bültenleri</p>
+      <div id="makroOzet" class="analiz-satir kartlar"></div>
+      <h3>Fiyatlar <small>· aylık veriler</small></h3><div id="makroFiyat" class="analiz-tablo"></div>
+      <h3>Harcama yöntemiyle GSYH <small>· yıllık reel değişim</small></h3>
+      <div id="makroHacim" class="analiz-tablo"></div>
+      <p>Hacim serileri zincirlenmiştir. Bileşenlerin büyüme oranları toplanamaz. HHKAOK, hanehalkına hizmet eden kâr amacı olmayan kuruluşları ifade eder.</p>
+    </div>
+    <div id="istatPanel" hidden>
+      <header><h2>Seri istatistikleri</h2>
+        <select id="istKaynak" aria-label="Veri seti"><option value="resmi">TÜİK · Dört endeks</option><option value="tablo">Okunan tablo</option></select>
+      </header>
+      <div id="istMenu" role="group" aria-label="İstatistik yöntemi">
+        <button data-ist="fark">İki dönem</button><button data-ist="matris">Korelasyon</button><button data-ist="gecikme">Gecikme</button>
+        <button data-ist="sapma">Standart sapma</button><button data-ist="buyume">Büyüme</button><button data-ist="mevsim">Mevsim profili</button>
+      </div>
+      <div id="istAyar">
+        <label>Başlangıç<select id="istBas"></select></label>
+        <label>Bitiş<select id="istSon"></select></label>
+        <label>Veri biçimi<select id="istBicim"><option value="ham">Olduğu gibi</option><option value="donem">Dönemlik değişim (%)</option><option value="yil">Yıllık değişim (%)</option></select></label>
+        <label>Gözlem seçimi<select id="istOrtak"><option value="cift">Her çiftin ortak dönemleri</option><option value="tum">Tüm serilerde ortak dönemler</option></select></label>
+        <label>Seri X<select id="istX"></select></label><label>Seri Y<select id="istY"></select></label>
+        <label>Pencere<select id="istPencere"></select></label>
+        <label>Grafik<select id="istCizim"><option value="ss">Standart sapma</option><option value="bant">Ortalama ± 1 sapma</option></select></label>
+      </div>
+      <div id="istSeriler"></div>
+      <p id="istNot" role="status"></p>
+      <div id="istGrafik"></div>
+      <div id="istTablo" class="analiz-tablo"></div>
+      <p id="istYontem"></p>
+    </div>
+    <div id="bazPanel">
+      <header><h2>Yıllık enflasyon neden değişti?</h2><select id="bazAy" aria-label="Baz etkisi için ay"></select></header>
+      <div id="bazOzet" aria-live="polite"></div>
+      <h3>Yıllık orandaki değişim <small>· yüzde puan</small></h3>
+      <div id="bazDetay"></div><small>Toplam, yuvarlanmamış değerlerle hesaplanır.</small>
+      <details><summary>Hesaplama yöntemi</summary>
+        <p>Önce geçen ayın endeksini sabit tutup paydayı bir ay ilerletiyoruz. Ardından güncel endeksi kullanıyoruz. İlk fark baz etkisi, ikinci fark cari ay etkisidir. Bu mekanik ayrımda mevsimsel düzeltme veya “normal ay” varsayımı yoktur. Sıra değişirse etkileşim payının dağılımı da değişir.</p>
+        <p>Iₜ endeks olmak üzere ara oran = 100 × (Iₜ₋₁ / Iₜ₋₁₂ − 1). Baz etkisi = ara oran − önceki yıllık oran. Cari ay etkisi = yeni yıllık oran − ara oran. Yuvarlama nedeniyle toplamda 0,01 puan fark görülebilir.</p>
+      </details>
+      <h3>Seçili aya kadar son 12 ay</h3>
+      <div class="analiz-tablo" id="bazTablo"></div>
+    </div>
+    <div id="yolPanel" hidden>
+      <h2>Enflasyon senaryoları</h2>
+      <p id="yolTarih"></p>
+      <div id="yolGirdi" class="analiz-satir"></div>
+      <details><summary>Aylık oranları ayrı ayrı düzenle</summary>
+        <p>Boş bıraktığın aylar üstteki sabit oranı kullanır. Bir aya özel değer girersen o ay için sabit oranı geçersiz kılar.</p>
+        <div class="analiz-tablo" id="yolAylar"></div>
+      </details>
+      <div id="yolDurum" role="status"></div>
+      <div id="yolOzet" class="analiz-satir kartlar"></div>
+      <div id="yolGrafik"></div>
+      <div id="yolSonuc" class="analiz-tablo"></div>
+      <details><summary>Hesaplama yöntemi</summary><p>Her ay için endeks = önceki endeks × (1 + aylık oran / 100). Yıllık oran aynı ayın bir yıl önceki endeksine göre hesaplanır. İlk aralık ayı yıl sonunu, son satır 12 aylık ufku gösterir. Grafikte yalnızca varsayımsal dönemler yer alır.</p></details>
+    </div>
+    <div id="faizPanel" hidden>
+      <h2>Reel faiz</h2>
+      <p>Aynı 12 aylık döneme ait efektif nominal faizi ve enflasyonu gir. Beklenen ve gerçekleşen sonuçları karşılaştırmak için iki enflasyon alanını da doldurabilirsin.</p>
+      <div class="analiz-satir">
+        <label>Nominal faiz (%)<input id="faizNominal" inputmode="decimal"></label>
+        <label>Beklenen enflasyon (%)<input id="faizBeklenen" inputmode="decimal"></label>
+        <label>Gerçekleşen enflasyon (%)<input id="faizGercek" inputmode="decimal"></label>
+      </div>
+      <div id="faizDurum" role="status"></div>
+      <div id="faizTablo" class="analiz-tablo"></div>
+      <details open><summary>Fisher denklemi</summary><p>Reel faiz (%) = 100 × [(1 + nominal faiz / 100) / (1 + enflasyon / 100) − 1]. Vergi ve masraflar ayrıca düşülmez. Senaryo satırları, aynı nominal faizin önümüzdeki 12 ay için geçerli olduğu varsayımını kullanır.</p></details>
+    </div>
+    <div id="payPanel" hidden>
+      <header><h2>Fiyat artışının yayılımı</h2><select id="payAy" aria-label="Yayılım ayı"></select></header>
+      <p>Bir önceki aya göre fiyat endeksi artan ana grupların 13 gruba oranı. Her grup eşit sayılır. Bu gösterge tek tek ürünleri veya harcama ağırlıklarını kapsamaz.</p>
+      <div id="payOzet"></div><div id="payTablo" class="analiz-tablo"></div>
+    </div>
+    <div id="ucretPanel" hidden>
+      <h2>Ücretin alım gücü</h2>
+      <p>İki ay için aynı türde aylık ücret gir. İki tutar da net veya ikisi de brüt olmalı. TL tutarlarında binlik ayırıcı kullanma.</p>
+      <div class="ucret-girdi">
+        <label>İlk ay<select id="ilkAy"></select></label><label>İlk ücret (TL)<input id="ilkUcret" inputmode="decimal"></label>
+        <label>Son ay<select id="sonAy"></select></label><label>Son ücret (TL)<input id="sonUcret" inputmode="decimal"></label>
+      </div>
+      <div id="ucretDurum" role="status"></div><div id="ucretTablo" class="analiz-tablo"></div>
+      <details><summary>Hesaplama yöntemi</summary><p>Eşdeğer ücret = ilk ücret × son TÜFE / ilk TÜFE. Reel değişim = 100 × (son ücret / eşdeğer ücret − 1). Sonuç genel tüketim sepetine göredir.</p></details>
+    </div>
+    <footer><span id="analizKaynak"></span><button class="ikincil" data-rapor="analiz">PDF / Sunum</button><button class="ikincil" id="analizCsv">CSV indir</button></footer>
+  </section>
+  <section id="kesit" aria-labelledby="kesitBaslik">
+    <header class="kesit-ust">
+      <div><small>TÜFE &nbsp; / &nbsp; ANA HARCAMA GRUPLARI</small><h2 id="kesitBaslik">Enflasyonun dağılımı</h2></div>
+      <div class="kesit-sec">
+        <select id="kesitAy" aria-label="İncelenen ay"></select>
+        <select id="kesitTur" aria-label="Değişim dönemi"><option value="yillik">Yıllık</option><option value="aylik">Aylık</option></select>
+      </div>
+    </header>
+    <div id="kesitOzet" aria-live="polite"></div>
+    <div class="kesit-menu"><h3>Grup karşılaştırması</h3><button class="ikincil" id="sirala">Yüksekten düşüğe ↓</button><button class="ikincil" data-rapor="kesit">PDF / Sunum</button><button id="kesitKopya" class="ikincil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 8h12v13H9zM15 5V3H3v13h3"/></svg>Tabloyu kopyala</button></div>
+    <div class="kesit-satir kesit-bas"><span>Harcama grubu</span><span class="iz-bas" title="Her grup kendi ölçeğinde">Son 12 ay</span><span>Genel TÜFE’den fark (puan)</span><span>Fark</span><span>Değişim</span></div>
+    <div id="kesitListe"></div>
+    <footer><div>Karşılaştırma grafiği için bir grup seç. Her mini grafik kendi ölçeğindedir. Farklar enflasyona katkıyı göstermez.
+      <div id="kesitKaynak"></div></div>
+
+      <span id="kesitMesaj" role="status"></span>
+    </footer>
+  </section>
+  <div class="ayar-serit">
+    <details class="kalip"><summary>Grafik düzenlerim</summary>
+      <p>Başlık, alt başlık, grafik türü, boyut, ondalık ve dönem uzunluğu bu tarayıcıda saklanır. Uygularken aralık son veriye taşınır. Seri, birim ve kaynak korunur. Başlıkların yeni veriye uyduğunu kontrol et.</p>
+      <div><input type="text" id="kalipAd" placeholder="Düzen adı" aria-label="Düzen adı" maxlength="60">
+      <button class="ikincil" id="kalipKaydet">Kaydet</button><select id="kalipSec" aria-label="Kayıtlı düzen"></select>
+      <button class="ikincil" id="kalipUygula">Uygula</button><button class="ikincil" id="kalipSil">Sil</button></div>
+      <p id="kalipNot" role="status"></p>
+    </details>
+    <div class="alan baslik-alan"><label for="baslik">Başlık</label><input id="baslik" type="text" placeholder="Örn. Tüketici enflasyonu"></div>
+    <div class="alan"><label for="altBaslik">Alt başlık</label><input id="altBaslik" type="text" placeholder="Birim ve tanım; seriyi ekleyince dolar"></div>
+    <div class="alan"><label for="kaynak">Kaynak satırı</label><input id="kaynak" type="text" value="Kaynak: " list="kaynaklar">
+      <datalist id="kaynaklar"><option value="Kaynak: TÜİK"><option value="Kaynak: TCMB EVDS"><option value="Kaynak: TÜİK, TCMB EVDS"><option value="Kaynak: TÜİK; İktisat Lab hesaplaması"><option value="Kaynak: TCMB EVDS; İktisat Lab hesaplaması"></datalist></div>
+    <div class="arac-cubugu">
+      <div class="grup"><label for="sablon">Şablon</label><select id="sablon"><option value="standart">Sunum · 16:9</option><option value="rapor">Rapor · 4:3</option><option value="kare">Kare · 1:1</option></select></div>
+      <div class="grup"><label for="tur">Tür</label>
+        <select id="tur"><option value="cizgi">Çizgi</option><option value="cubuk">Sütun (tek seri)</option></select></div>
+      <div class="grup"><label for="basD">Dönem</label>
+        <select id="basD"></select><span class="tire">–</span><select id="sonD" aria-label="Dönem sonu"></select></div>
+      <div class="grup segment" role="group" aria-label="Hızlı dönem">
+        <button type="button" data-aralik="0">Tümü</button><button type="button" data-aralik="60">5 yıl</button><button type="button" data-aralik="24">2 yıl</button><button type="button" data-aralik="12">1 yıl</button></div>
+      <div class="grup"><label for="ondalikGoster">Ondalık</label>
+        <select id="ondalikGoster"><option>0</option><option>1</option><option selected>2</option><option>3</option><option>4</option></select></div>
+    </div>
+  </div>
+
+  <div id="kaynakUyari" class="uyari" hidden>Kaynak satırı boş. Paylaşmadan önce verinin nereden geldiğini yaz.</div>
+
+  <div id="ornekNot" class="ornek-not" aria-live="polite" hidden></div>
+
+  <button id="buyut" class="ikincil" aria-pressed="false" hidden>Grafiği büyüt</button>
+  <div class="sayfa" id="kagit">
+    <div class="grafik-kutu" id="grafikKutu">
+      <div id="grafik" class="grafik"></div>
+      <div id="imlec" class="imlec" hidden></div>
+      <div id="balon" class="balon" role="status" hidden></div>
+    </div>
+  </div>
+
+  <div class="sayfa-alti">
+    <div class="indir">
+      <button type="button" id="btnPng" class="birincil" disabled>PNG indir</button>
+      <button type="button" id="btnSvg" class="ikincil" disabled>SVG</button>
+      <button type="button" id="btnCsv" class="ikincil" disabled>CSV (Excel)</button>
+      <button type="button" id="btnKopya" class="ikincil" disabled>Tabloyu kopyala</button>
+      <button class="ikincil" id="btnYayin" disabled>Akademik grafik</button>
+      <button class="ikincil" data-rapor="grafik">PDF / Sunum</button>
+      <button type="button" id="btnKunye" aria-controls="kunye" aria-expanded="false">Kaynak ve yöntem</button>
+    </div>
+    <span id="indirMesaj" class="mesaj" aria-live="polite"></span>
+    <section id="kunye" class="kunye" aria-label="Grafik künyesi" hidden></section>
+  </div>
+
+  <section id="okumaNotu" class="okuma" aria-label="Okuma notu" hidden>
+    <div class="okuma-bas">
+      <h2>Okuma notu</h2>
+      <p class="ipucu" id="okumaDonem"></p>
+    </div>
+    <div id="okumaTablo"></div>
+    <div class="taslak">
+      <p class="taslak-ad">Taslak cümle</p>
+      <p id="taslakMetin" class="taslak-metin"></p>
+      <button type="button" id="btnCumle" class="ikincil">Cümleyi kopyala</button>
+      <span id="cumleMesaj" class="mesaj" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <details id="rehber" class="acilir rehber">
+    <summary>Nasıl kullanılır? Örnekler ve adımlar</summary>
+    <div class="rehber-ic">
+      <p><b>PDF / Sunum</b> ile açık görünümü A4 veya 16:9 düzeninde yazdırabilirsin. Kurum adı ve not isteğe bağlıdır. Makro görünümde fiyat ve büyüme verilerinin son dönemleri farklıdır.</p>
+      <p><b>Analiz → İstatistik</b> bölümünde TÜİK örneğini veya okuduğun tabloyu incele. Serilerin yıllık veya dönemlik değişimini hesaplayabilir, korelasyon matrisinde bir hücreyi seçip gecikmeleri görebilirsin. Büyüme özgün değerlere dayanır.</p>
+      <p><b>Analiz</b> sekmesinde genel TÜFE üzerinden baz etkisini inceleyebilir, üç ayrı 12 aylık senaryo kurabilir ve reel faiz hesaplayabilirsin. Yayılım 13 ana grubu kapsar. Reel ücret hesabında iki ayrı ayı karşılaştırabilirsin.</p>
+      <p>Senaryo ve faiz girdileri bu tarayıcıda saklanır. Reel ücret alanları uygulama tarafından kaydedilmez. “Baştan başla” kayıtlı grafik düzenlerini korur. Bunları Seri Atölyesi → Grafik düzenlerim bölümünden tek tek silebilirsin.</p>
+      <div class="tuslar" aria-label="Klavye kısayolları">
+        <span><kbd>T</kbd> Tema</span><span><kbd>F</kbd> Tam ekran</span>
+        <span><kbd>0</kbd> Genel bakış</span><span><kbd>1</kbd> Enflasyon</span><span><kbd>2</kbd> Seri Atölyesi</span><span><kbd>3</kbd> Analiz</span>
+      </div><p class="tus-not">Kısayollar yazı ve seçim alanlarının dışında çalışır.</p><h3>Örnekler</h3>
+      <p>Örnekler araçtaki genel TÜFE ve B, C göstergeleriyle (TÜİK, 2025=100) çalışır. Ayarları kendisi yapar, grafiğin üstüne de ne yaptığını yazar. Sonra aynısını kendi verinle denersin.</p>
+      <div class="ornek-liste" data-ornekler></div>
+
+      <h3>Veriyi getirmek</h3>
+      <p><b>Resmî seri</b> kutusundan TÜİK'in gömülü TÜFE bültenindeki genel TÜFE, B, C, 13 ana harcama grubu ve arındırılmış aylık yüzdeleri ya da aynı ayın Yİ-ÜFE bültenindeki endeksi seçip yükleyebilirsin.</p>
+      <ul>
+        <li><b>EVDS:</b> Seriyi seç, frekansı <i>aylık</i> ya da <i>çeyreklik</i> yap, Excel olarak indir. Tarih ve değer sütunlarını başlıklarıyla seçip kopyala, soldaki kutuya yapıştır, <b>Oku</b>'ya bas.</li>
+        <li><b>TÜİK:</b> Yıllar satırda, aylar sütunda duran tabloyu olduğu gibi yapıştırabilirsin. Araç onu her satırda bir ay olacak şekilde çevirir. Altında yüzde değişim gibi ikinci bir blok varsa yalnız ilkini okur.</li>
+        <li><b>Kendi Excel dosyan:</b> İlk sütunda tarih, yanında bir ya da birkaç seri. Dosya seç ile .xlsx açıp sayfayı ve başlık satırını seç. Sayısal hücreler noktalı ondalıkla aktarılır. Yüzde biçimli hücreler 100 ile çarpılır. Metin biçimindeki ondalıkların ayırıcısını kontrol et. Formüller yeniden hesaplanmaz.</li>
+      </ul>
+      <p class="ipucu">Aylar 2024-01, 01.2024, Oca 2024 ya da 2024M01 gibi yazılabilir. Çeyrekler 2024Q1, 2024-Q1, 2024 Q1, Q1 2024, 2024/1Ç, 2024 1. Çeyrek, I. Çeyrek 2024, 2024-I ya da Ç1 2024 olabilir. Sıklık dönem sütunundan anlaşılır. Aylık ve çeyreklik dönemleri ayrı tablolarda okut. Ön izlemedeki sayılar seninkinden farklıysa ondalık ayırıcıyı elle seç.</p>
+
+      <h3>Hangi işlemi seçmeli?</h3>
+      <div class="tablo-kap"><table class="rehber-tablo">
+        <thead><tr><th>Ne istiyorsun</th><th>İşlem</th><th>Not</th></tr></thead>
+        <tbody>
+          <tr><td>Manşet enflasyon</td><td>Yıllık %</td><td>En az 13 ay veri gerekir.</td></tr>
+          <tr><td>Bu ayki fiyat artışı</td><td>Aylık %</td><td>Mevsim etkisini de içerir.</td></tr>
+          <tr><td>Yılbaşından bu yana artış</td><td>Önceki yılın Aralık ayına göre %</td><td>TÜİK bültenindeki "Aralık ayına göre" oranı.</td></tr>
+          <tr><td>Dalgalanmadan arınmış eğilim</td><td>12 aylık ortalamalara göre % ya da Hareketli ortalama</td><td>12 aylık ortalama için 24 ay gerekir.</td></tr>
+          <tr><td>Bir tarihten bu yana toplam artış</td><td>Birikimli %</td><td>Başlangıç ayını seç. Bir yılın tamamı için önceki yılın Aralık ayını seç.</td></tr>
+          <tr><td>Ücretin, kiranın, bir tutarın reel değeri</td><td>Reel değer</td><td>Birime TL yaz. Fiyat endeksi olarak araçtaki TÜFE'yi ya da kendi endeksini seç.</td></tr>
+          <tr><td>Endeksi başka bir yıla göre ifade etmek</td><td>Baz değiştir</td><td>Düzey değişir, oranlar değişmez.</td></tr>
+          <tr><td>Eski bazlı ve yeni bazlı seriyi birleştirmek</td><td>İki seriyi bağla</td><td>İki seriyi aynı tabloda yan yana yapıştır. "Seri"de eskiyi, "Yeni baz serisi"nde yeniyi seç.</td></tr>
+          <tr><td>Bir sonucun üstüne başka işlem (ör. aylık enflasyonun 3 aylık ortalaması)</td><td>Listede serinin yanındaki <b>girdi yap</b></td><td>Sonuç yeni bir girdi olur, onun üstüne işlem seçersin.</td></tr>
+        </tbody>
+      </table></div>
+      <p>Çeyreklik seride yıllık değişim 4 çeyrek önceye göredir ve en az 5 çeyrek ister. Çeyreklik % bir önceki çeyreğe, yılbaşından beri % önceki yılın 4. çeyreğine göredir. Son 4 çeyreğin ortalamasının önceki 4 çeyreğe göre değişimi için 8 çeyrek gerekir.</p>
+      <p>Baz yılı 4 çeyreğin ortalamasıdır. Hareketli ortalama penceresi çeyrek sayısıdır. Reel değerde aylık fiyat endeksi çeyrek ortalamasına çevrilir. Üç ayın tamamı yoksa o çeyrek boş kalır. Çeyreklik fiyat endeksi doğrudan kullanılır.</p>
+
+      <h3>Rapora taşımak</h3>
+      <ul>
+        <li>Başlık, alt başlık ve kaynak satırı üstte. Kaynağı boş bırakırsan araç hatırlatır.</li>
+        <li><b>PNG indir</b> 1920×1080 bir görsel verir. Word ya da PowerPoint'te Ekle → Resim ile koyarsın.</li>
+        <li><b>CSV (Excel)</b> Türkçe Excel'de doğrudan açılır. İstersen <b>Tabloyu kopyala</b> deyip Excel'e yapıştır.</li>
+        <li><b>Okuma notu</b> son değeri, önceki ayı veya çeyreği ve bir yıl önceyi gösterir. Taslak cümleyi kopyalayıp kendi diline göre düzelt.</li>
+      </ul>
+
+      <h3>Takılırsan</h3>
+      <ul>
+        <li><b>Sayılar bin kat büyük ya da küçük çıktıysa</b> ondalık ayırıcıyı elle seç. Veri yeniden okunur.</li>
+        <li><b>"Aynı ay tekrar ediyor" diyorsa</b> veri günlük ya da haftalıktır. Önce aylığa çevir: ortalama, ay sonu ya da toplam.</li>
+        <li><b>"Sonuç boş" diyorsa</b> seri kısa ya da eksik olabilir. Yıllık değişim 13 ay veya 5 çeyrek ister. İki yılın ortalamalarını karşılaştırmak için 24 ay veya 8 çeyrek gerekir.</li>
+        <li><b>Seri grafiğe girmiyorsa</b> birimi ötekilerden farklıdır. Grafiği yeniden başlat ya da birimi düzelt.</li>
+        <li><b>EVDS'den "% değişim" indirdiysen</b> onun yerine endeksi indir. Değişimi araç hesaplar.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details id="tabloKutu" class="acilir">
+    <summary>Tablo görünümü</summary>
+    <div id="tablo"></div>
+  </details>
+  <details class="acilir">
+    <summary>Yöntem ve doğrulama</summary>
+    <div class="yontem-ic">
+      <p>Aylık hesaplar TÜİK'in tanımlarına bağlıdır ve TÜİK'in yayımladığı oranlarla sınanmıştır. TÜFE endeksinden hesaplanan 1.964 resmî oranın 1.963'ü birebir aynı çıktı. Tek fark (Nisan 2012 aylık), TÜİK'in eski yılları 6 ondalığa yuvarlayarak yayımlamasından kaynaklanıyor. Çeyreklik hesaplar da resmî veriyle sınandı: TÜİK'in Dönemsel GSYH bültenindeki (III. Çeyrek 2026) yedi harcama bileşeninin zincirlenmiş hacim ve endeksinden hesaplanan yıllık büyüme, TÜİK'in yayımladığı 98 oranla birebir aynı.</p>
+      <ul>
+        <li><b>Aylık %</b> = (Iₜ / Iₜ₋₁ − 1) × 100</li>
+        <li><b>Yıllık %</b> = (Iₜ / Iₜ₋₁₂ − 1) × 100</li>
+        <li><b>Önceki yılın Aralık ayına göre %</b> = (Iₜ / I<sub>önceki Aralık</sub> − 1) × 100</li>
+        <li><b>12 aylık ortalamalara göre %</b> = (son 12 ayın ortalaması / önceki 12 ayın ortalaması − 1) × 100. 24 ayın tamamı gerekir.</li>
+        <li><b>Reel değer</b> = Nominal × P<sub>baz</sub> / Pₜ. P: fiyat endeksi, örneğin TÜFE.</li>
+        <li><b>Baz değiştirme</b> = Iₜ / B × 100. B: seçilen ayın değeri ya da seçilen yılın ortalaması. TÜİK'in 2003=100'den 2025=100'e geçişte kullandığı yöntem budur.</li>
+        <li><b>Bağlama</b>: k = Yeni(R) / Eski(R). Yeni serinin olduğu dönemde yeni değer, öncesinde Eski × k kullanılır. Oranlar korunur.</li>
+      </ul>
+      <p>Eksik ayda veya çeyrekte sonuç boş kalır, asla 0 yazılmaz ve çizgi kesilir. Çeyreklikte yıllık değişim 4 dönem önceye göredir. İki yılın ortalamaları son 4 çeyrek ile önceki 4 çeyrek üzerinden karşılaştırılır. Gömülü resmî seriler TÜİK bültenlerinden alınmıştır. Dönemleri Genel bakış ekranındaki veri takviminde görebilirsin. Arındırılmış aylık yüzdeler TÜİK'in yayımladığı oranlardır ve her ay geçmişe dönük revize edilir. Daha yeni ay için kendi serini yapıştır.</p>
+      <p>Kod ve yöntem ayrıca, yazanlardan bağımsız iki yapay zekâ aracına (Codex ve Gemini) denetletildi; bulunan 15 sorun düzeltildi ve kalıcı teste bağlandı.</p>
+      <p class="ipucu">Bu araç yapay zekâ araçlarıyla geliştirildi; hesapları otomatik testler, TÜİK verisiyle karşılaştırma ve bağımsız denetim doğruluyor.</p>
+    </div>
+  </details>
+  <details class="acilir">
+    <summary>Sınırlar: kullanmadan önce</summary>
+    <div class="yontem-ic">
+      <ul>
+        <li><b>Aylık ve çeyreklik seri.</b> Günlük, haftalık ve yıllık veri doğrudan desteklenmez. Günlük ve haftalık veriyi önce aylık ortalama, ay sonu ya da toplam olarak aylıklaştır. Farklı sıklıktaki seriler aynı grafiğe girmez.</li>
+        <li><b>Sayıların doğru okunduğunu ön izlemede kontrol et.</b> Bir sütunun bütün değerleri "20.000" ya da "250,000" gibiyse ayırıcı binlik sayılır ve uyarı çıkar; ondalıksa ayırıcıyı elle seç.</li>
+        <li><b>Araç mevsimsellikten arındırma hesaplamaz.</b> Bayram etkisi gibi takvim etkileri tarayıcıda güvenilir biçimde ayıklanamaz. TÜİK'in arındırılmış aylık yüzdeleri gömülüdür.</li>
+        <li><b>Masaüstü için tasarlandı.</b> Telefonda açılır ve hesaplar aynıdır, ama grafik ekrana sığmak için küçülür. Yayına koyacağın grafiği bilgisayarda indir.</li>
+        <li><b>Negatif ya da sıfıra yakın serilerde</b> (cari denge, bütçe dengesi) yüzde değişim anlamsızdır; araç o ayları boş bırakır.</li>
+        <li><b>EVDS'den "% değişim" olarak indirilmiş seriye</b> yeniden değişim oranı uygulama; endeksi indir.</li>
+        <li><b>Bağlama yalnız ölçek farkını giderir</b>, tanım ya da kapsam kırılmasını düzeltmez. Kapsamı farklı serileri "İlk ortak ay" ile bağla; araç geçiş ayında sıçrama görürse uyarır.</li>
+        <li><b>Reel değer:</b> aylık TÜFE ayın ortalama fiyatıdır; ay sonu stokları (mevduat, kredi) bununla bölmek yüksek enflasyonda kayma yaratır. Faiz gibi oranlar Fisher denklemiyle reelleştirilir.</li>
+        <li><b>Araç son çalışmanı bu tarayıcıda hatırlar</b> ve sayfayı yeniden açınca geri getirir. Veri hiçbir yere gönderilmez. Ortak bir bilgisayardaysan işin bitince üst menüdeki "Baştan başla" ile sil.</li>
+        <li><b>Resmî karşılaştırma aylık serileri kapsar.</b> Genel TÜFE, B, C ve Yİ-ÜFE'de TÜİK'in yayımladığı dört değişim oranı, tablodaki tüm aylarda araçtaki formüllerle hesaplananla en çok 0,005 puan farklı (yuvarlama). 13 ana harcama grubunun Kasım 2026 oranları TÜİK tablosuyla aynı. Çeyreklikte yıllık büyüme GSYH harcama bileşenleriyle sınandı; önceki çeyreğe ve dört çeyrek ortalamasına göre oranlar resmî çeyreklik veriyle sınanmadı.</li>
+      </ul>
+    </div>
+  </details>
+</main>
+
+</div>
+<dialog id="raporSec"><form method="dialog">
+  <h2>Rapor hazırla</h2>
+  <label>Sayfa düzeni<select id="raporBoyut"><option value="a4">A4 · Analiz raporu</option><option value="slayt">16:9 · Sunum</option></select></label>
+  <label>Hazırlayan veya kurum (isteğe bağlı)<input id="raporAd" maxlength="70"></label>
+  <label>Kısa not (isteğe bağlı)<textarea id="raporNot" rows="2" maxlength="300"></textarea></label>
+  <p>Açılan yazdırma ekranında “PDF olarak kaydet”i seç. Tarayıcı üst ve alt bilgilerini kapat.</p>
+  <button value="vazgec">Vazgeç</button><button value="yaz">Önizle ve yazdır</button>
+</form></dialog>
+<article id="baski"></article>
+<style id="kagitStil"></style>
+<script>/*BETIK*/</script>
+</body>
+</html>

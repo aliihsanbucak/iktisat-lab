@@ -1,0 +1,11 @@
+﻿İktisat Lab
+
+Açık zeminlerde Logo-Acik, koyu zeminlerde Logo-Koyu kullanın.
+SVG dosyalarını baskıda ve web sayfalarında, şeffaf PNG dosyalarını sunumlarda kullanabilirsiniz. Küçük alanlarda Simge.svg kullanın. Logoyu orantılı ölçekleyin.
+
+Lacivert #102239
+Nane yeşili #60E2C0
+Petrol yeşili #006D65
+Açık zemin #F4F7FA
+
+Başlıklar ve logo için Source Serif 4, arayüz metinleri için Libre Franklin kullanılır.

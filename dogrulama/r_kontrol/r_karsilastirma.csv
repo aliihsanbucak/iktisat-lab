@@ -1,0 +1,332 @@
+"tur","ad","ayar","katsayi","sh","p","guven","r2","dr2","dw"
+"EKK","TÜFE yıllık ~ Yİ-ÜFE yıllık","klasik 0",4.05492031936837e-15,4.17582806237029e-16,1.84338491977149e-24,3.19001239764386e-15,0,0,6.93889390390723e-18
+"EKK","TÜFE yıllık ~ Yİ-ÜFE yıllık","hc1 0",4.05492031936837e-15,9.99200722162641e-16,1.96448615909421e-34,1.55431223447522e-15,0,0,6.93889390390723e-18
+"EKK","TÜFE yıllık ~ Yİ-ÜFE yıllık","hac 1",4.05492031936837e-15,3.33066907387547e-16,4.32674429295621e-26,2.3186767245903e-15,0,0,6.93889390390723e-18
+"EKK","TÜFE yıllık ~ Yİ-ÜFE yıllık","hac 4",4.05492031936837e-15,7.48527057506486e-16,4.83867571119019e-20,7.49434024486148e-15,0,0,6.93889390390723e-18
+"EKK","TÜFE yıllık ~ Yİ-ÜFE yıllık","hac 12",4.05492031936837e-15,1.42043575287376e-15,4.11996825544492e-18,1.93585150947336e-14,0,0,6.93889390390723e-18
+"EKK","TÜFE yıllık ~ Yİ-ÜFE + B yıllık","klasik 0",3.23630011678233e-14,2.77555756156289e-17,1.38111744263369e-13,5.19584375524573e-14,0,0,1.11022302462516e-15
+"EKK","TÜFE yıllık ~ Yİ-ÜFE + B yıllık","hc1 0",3.23630011678233e-14,6.59194920871187e-17,1.71640479607049e-13,4.74065231514942e-14,0,0,1.11022302462516e-15
+"EKK","TÜFE yıllık ~ Yİ-ÜFE + B yıllık","hac 1",3.23630011678233e-14,3.33066907387547e-16,4.09672296086683e-14,5.32907051820075e-14,0,0,1.11022302462516e-15
+"EKK","TÜFE yıllık ~ Yİ-ÜFE + B yıllık","hac 4",3.23630011678233e-14,2.22044604925031e-16,2.52353693497298e-13,6.08402217494586e-14,0,0,1.11022302462516e-15
+"EKK","TÜFE yıllık ~ Yİ-ÜFE + B yıllık","hac 12",3.23630011678233e-14,7.21644966006352e-16,9.84767822842514e-14,6.94999613415348e-14,0,0,1.11022302462516e-15
+"EKK","TÜFE yıllık ~ Yİ-ÜFE + B + C yıllık","klasik 0",2.92960100622963e-14,1.00613961606655e-16,9.18154441365004e-14,4.66293670342566e-14,0,0,1.16573417585641e-15
+"EKK","TÜFE yıllık ~ Yİ-ÜFE + B + C yıllık","hc1 0",2.92960100622963e-14,7.87425680215392e-14,1.00142116821189e-13,1.73083769539062e-13,0,0,1.16573417585641e-15
+"EKK","TÜFE yıllık ~ Yİ-ÜFE + B + C yıllık","hac 1",2.92960100622963e-14,8.97060203897126e-14,1.52128309949262e-13,1.52988732793347e-13,0,0,1.16573417585641e-15
+"EKK","TÜFE yıllık ~ Yİ-ÜFE + B + C yıllık","hac 4",2.92960100622963e-14,2.62234678416462e-13,1.44551037806195e-13,5.45452571998339e-13,0,0,1.16573417585641e-15
+"EKK","TÜFE yıllık ~ Yİ-ÜFE + B + C yıllık","hac 12",2.92960100622963e-14,1.13964393477772e-13,1.72944991660984e-13,1.9817480989559e-13,0,0,1.16573417585641e-15
+"EKK","Gıda aylık ~ TÜFE aylık","klasik 0",4.85722573273506e-16,2.77555756156289e-17,4.77395900588817e-15,1.75970349403087e-14,1.11022302462516e-16,0,0
+"EKK","Gıda aylık ~ TÜFE aylık","hc1 0",4.85722573273506e-16,2.77555756156289e-17,9.54791801177635e-15,1.73749903353837e-14,1.11022302462516e-16,0,0
+"EKK","Gıda aylık ~ TÜFE aylık","hac 1",4.85722573273506e-16,5.55111512312578e-17,1.55431223447522e-14,1.98729921407903e-14,1.11022302462516e-16,0,0
+"EKK","Gıda aylık ~ TÜFE aylık","hac 4",4.85722573273506e-16,5.55111512312578e-17,1.53210777398272e-14,1.99285032920216e-14,1.11022302462516e-16,0,0
+"EKK","Gıda aylık ~ TÜFE aylık","hac 12",4.85722573273506e-16,8.32667268468867e-17,1.50990331349021e-14,1.46549439250521e-14,1.11022302462516e-16,0,0
+"EKK","Ulaştırma aylık ~ Yİ-ÜFE aylık + TÜFE aylık","klasik 0",1.55431223447522e-15,5.55111512312578e-17,7.72494047895922e-19,3.60822483003176e-15,1.11022302462516e-16,0,1.43486000576816e-16
+"EKK","Ulaştırma aylık ~ Yİ-ÜFE aylık + TÜFE aylık","hc1 0",1.55431223447522e-15,1.66533453693773e-16,5.29090660172926e-17,4.71844785465692e-15,1.11022302462516e-16,0,1.43486000576816e-16
+"EKK","Ulaştırma aylık ~ Yİ-ÜFE aylık + TÜFE aylık","hac 1",1.55431223447522e-15,3.33066907387547e-16,8.67361737988404e-18,4.44089209850063e-15,1.11022302462516e-16,0,1.43486000576816e-16
+"EKK","Ulaştırma aylık ~ Yİ-ÜFE aylık + TÜFE aylık","hac 4",1.55431223447522e-15,1.11022302462516e-16,5.98479599211998e-17,4.66293670342566e-15,1.11022302462516e-16,0,1.43486000576816e-16
+"EKK","Ulaştırma aylık ~ Yİ-ÜFE aylık + TÜFE aylık","hac 12",1.55431223447522e-15,2.4980018054066e-16,2.53269627492614e-16,5.1560356689108e-15,1.11022302462516e-16,0,1.43486000576816e-16
+"EKK","yapay 0","klasik 0",0,2.77555756156289e-17,3.90312782094782e-18,4.21884749357559e-15,1.11022302462516e-16,2.22044604925031e-16,1.70956907796064e-16
+"EKK","yapay 0","hc1 0",0,1.11022302462516e-16,2.64697796016969e-23,4.10782519111308e-15,1.11022302462516e-16,2.22044604925031e-16,1.70956907796064e-16
+"EKK","yapay 0","hac 3",0,5.55111512312578e-17,5.20417042793042e-18,4.10782519111308e-15,1.11022302462516e-16,2.22044604925031e-16,1.70956907796064e-16
+"EKK","yapay 1","klasik 0",4.55405241931585e-16,5.55111512312578e-17,1.93870456067116e-25,1.03750577546755e-14,0,0,0
+"EKK","yapay 1","hc1 0",4.55405241931585e-16,6.93889390390723e-17,2.19202862326552e-23,1.07135803589759e-14,0,0,0
+"EKK","yapay 1","hac 3",4.55405241931585e-16,5.55111512312578e-17,9.92616735063633e-24,1.37711062538807e-14,0,0,0
+"EKK","yapay 2","klasik 0",3.10268652912186e-16,5.55111512312578e-17,6.02670443536817e-41,3.65533889068309e-15,0,0,4.97717990539892e-16
+"EKK","yapay 2","hc1 0",3.10268652912186e-16,4.16333634234434e-17,1.36318314609518e-40,3.65129970486664e-15,0,0,4.97717990539892e-16
+"EKK","yapay 2","hac 3",3.10268652912186e-16,4.85722573273506e-17,4.04370056682867e-36,4.66039526251191e-15,0,0,4.97717990539892e-16
+"EKK","yapay 3","klasik 0",1.21695663822231e-16,2.77555756156289e-17,4.23177966296024e-35,3.15193892792518e-15,0,0,2.22044604925031e-16
+"EKK","yapay 3","hc1 0",1.21695663822231e-16,1.38777878078145e-17,3.59231073611291e-35,3.00934642763247e-15,0,0,2.22044604925031e-16
+"EKK","yapay 3","hac 3",1.21695663822231e-16,2.77555756156289e-17,1.07032647620387e-26,5.35980092402184e-15,0,0,2.22044604925031e-16
+"EKK","yapay 4","klasik 0",7.9965696879636e-16,5.55111512312578e-17,9.70639039614781e-54,6.48486048222362e-16,0,0,4.59587801002308e-16
+"EKK","yapay 4","hc1 0",7.9965696879636e-16,8.32667268468867e-17,4.56771312759897e-53,6.54714548707282e-16,0,0,4.59587801002308e-16
+"EKK","yapay 4","hac 3",7.9965696879636e-16,5.55111512312578e-17,3.69482993523145e-46,8.85891650257388e-16,0,0,4.59587801002308e-16
+"EKK","yapay 5","klasik 0",1.98095491053129e-15,6.93889390390723e-17,1.6784962379379e-48,1.23352512153613e-15,0,0,3.33066907387547e-16
+"EKK","yapay 5","hc1 0",1.98095491053129e-15,3.64291929955129e-17,2.41350653321325e-48,1.35689789939818e-15,0,0,3.33066907387547e-16
+"EKK","yapay 5","hac 3",1.98095491053129e-15,1.11022302462516e-16,2.09237994446367e-36,7.93671849878804e-16,0,0,3.33066907387547e-16
+"ADF","TÜFE yıllık","düzey c 0",0,NA,NA,NA,1.94141692829261e-16,0,NA
+"ADF","TÜFE yıllık","düzey c 1",0,NA,NA,NA,0,0,NA
+"ADF","TÜFE yıllık","düzey c 4",0,NA,NA,NA,0,0,NA
+"ADF","TÜFE yıllık","düzey c bic",0,NA,NA,NA,0,0,NA
+"ADF","TÜFE yıllık","düzey c aic",0,NA,NA,NA,5.55111512312578e-16,0,NA
+"ADF","TÜFE yıllık","düzey ct 0",0,NA,NA,NA,0,0,NA
+"ADF","TÜFE yıllık","düzey ct 1",0,NA,NA,NA,3.09459766676134e-16,0,NA
+"ADF","TÜFE yıllık","düzey ct 4",0,NA,NA,NA,4.16487913709964e-16,0,NA
+"ADF","TÜFE yıllık","düzey ct bic",0,NA,NA,NA,3.09459766676134e-16,0,NA
+"ADF","TÜFE yıllık","düzey ct aic",0,NA,NA,NA,1.4921992637855e-16,0,NA
+"ADF","TÜFE yıllık","fark c 0",0,NA,NA,NA,0,0,NA
+"ADF","TÜFE yıllık","fark c 1",0,NA,NA,NA,0,0,NA
+"ADF","TÜFE yıllık","fark c 4",0,NA,NA,NA,1.68152239096188e-16,0,NA
+"ADF","TÜFE yıllık","fark c bic",0,NA,NA,NA,7.45220870511811e-16,0,NA
+"ADF","TÜFE yıllık","fark c aic",0,NA,NA,NA,7.45220870511811e-16,0,NA
+"ADF","TÜFE yıllık","fark ct 0",0,NA,NA,NA,2.09625273004185e-16,0,NA
+"ADF","TÜFE yıllık","fark ct 1",0,NA,NA,NA,0,0,NA
+"ADF","TÜFE yıllık","fark ct 4",0,NA,NA,NA,1.68505122830903e-16,0,NA
+"ADF","TÜFE yıllık","fark ct bic",0,NA,NA,NA,3.73474872131642e-16,0,NA
+"ADF","TÜFE yıllık","fark ct aic",0,NA,NA,NA,3.73474872131642e-16,0,NA
+"ADF","Yİ-ÜFE yıllık","düzey c 0",0,NA,NA,NA,3.62731366894625e-16,0,NA
+"ADF","Yİ-ÜFE yıllık","düzey c 1",0,NA,NA,NA,1.71849645811591e-16,0,NA
+"ADF","Yİ-ÜFE yıllık","düzey c 4",0,NA,NA,NA,3.28080877076828e-16,0,NA
+"ADF","Yİ-ÜFE yıllık","düzey c bic",0,NA,NA,NA,1.59502269229259e-16,0,NA
+"ADF","Yİ-ÜFE yıllık","düzey c aic",0,NA,NA,NA,1.3508460098838e-16,0,NA
+"ADF","Yİ-ÜFE yıllık","düzey ct 0",0,NA,NA,NA,7.37315713033837e-16,0,NA
+"ADF","Yİ-ÜFE yıllık","düzey ct 1",0,NA,NA,NA,1.51488474749124e-16,0,NA
+"ADF","Yİ-ÜFE yıllık","düzey ct 4",0,NA,NA,NA,7.03459200733578e-16,0,NA
+"ADF","Yİ-ÜFE yıllık","düzey ct bic",0,NA,NA,NA,1.40255373975662e-16,0,NA
+"ADF","Yİ-ÜFE yıllık","düzey ct aic",0,NA,NA,NA,0,0,NA
+"ADF","Yİ-ÜFE yıllık","fark c 0",0,NA,NA,NA,0,0,NA
+"ADF","Yİ-ÜFE yıllık","fark c 1",0,NA,NA,NA,1.28160701341759e-16,0,NA
+"ADF","Yİ-ÜFE yıllık","fark c 4",0,NA,NA,NA,3.93387821490707e-16,0,NA
+"ADF","Yİ-ÜFE yıllık","fark c bic",0,NA,NA,NA,1.83618465870426e-16,0,NA
+"ADF","Yİ-ÜFE yıllık","fark c aic",0,NA,NA,NA,1.2583970464813e-15,0,NA
+"ADF","Yİ-ÜFE yıllık","fark ct 0",0,NA,NA,NA,0,0,NA
+"ADF","Yİ-ÜFE yıllık","fark ct 1",0,NA,NA,NA,1.28422963420492e-16,0,NA
+"ADF","Yİ-ÜFE yıllık","fark ct 4",0,NA,NA,NA,3.94102957225048e-16,0,NA
+"ADF","Yİ-ÜFE yıllık","fark ct bic",0,NA,NA,NA,3.67812886619199e-16,0,NA
+"ADF","Yİ-ÜFE yıllık","fark ct aic",0,NA,NA,NA,1.14328081820704e-15,0,NA
+"ADF","TÜFE B yıllık","düzey c 0",0,NA,NA,NA,6.44268378754512e-16,0,NA
+"ADF","TÜFE B yıllık","düzey c 1",0,NA,NA,NA,0,0,NA
+"ADF","TÜFE B yıllık","düzey c 4",0,NA,NA,NA,3.61159358420187e-16,0,NA
+"ADF","TÜFE B yıllık","düzey c bic",0,NA,NA,NA,0,0,NA
+"ADF","TÜFE B yıllık","düzey c aic",0,NA,NA,NA,4.40335024918376e-16,0,NA
+"ADF","TÜFE B yıllık","düzey ct 0",0,NA,NA,NA,6.84150412136241e-16,0,NA
+"ADF","TÜFE B yıllık","düzey ct 1",0,NA,NA,NA,3.79471159990841e-16,0,NA
+"ADF","TÜFE B yıllık","düzey ct 4",0,NA,NA,NA,1.71085848147285e-16,0,NA
+"ADF","TÜFE B yıllık","düzey ct bic",0,NA,NA,NA,3.79471159990841e-16,0,NA
+"ADF","TÜFE B yıllık","düzey ct aic",0,NA,NA,NA,2.97050415094878e-16,0,NA
+"ADF","TÜFE B yıllık","fark c 0",0,NA,NA,NA,3.88124077190214e-16,0,NA
+"ADF","TÜFE B yıllık","fark c 1",0,NA,NA,NA,0,0,NA
+"ADF","TÜFE B yıllık","fark c 4",0,NA,NA,NA,3.06639180265534e-16,0,NA
+"ADF","TÜFE B yıllık","fark c bic",0,NA,NA,NA,8.4949766389565e-16,0,NA
+"ADF","TÜFE B yıllık","fark c aic",0,NA,NA,NA,8.4949766389565e-16,0,NA
+"ADF","TÜFE B yıllık","fark ct 0",0,NA,NA,NA,0,0,NA
+"ADF","TÜFE B yıllık","fark ct 1",0,NA,NA,NA,0,0,NA
+"ADF","TÜFE B yıllık","fark ct 4",0,NA,NA,NA,1.5361735093841e-16,0,NA
+"ADF","TÜFE B yıllık","fark ct bic",0,NA,NA,NA,8.51408619446819e-16,0,NA
+"ADF","TÜFE B yıllık","fark ct aic",0,NA,NA,NA,8.51408619446819e-16,0,NA
+"ADF","Gıda aylık","düzey c 0",0,NA,NA,NA,3.54038881855145e-16,0,NA
+"ADF","Gıda aylık","düzey c 1",0,NA,NA,NA,2.18290729148602e-16,0,NA
+"ADF","Gıda aylık","düzey c 4",0,NA,NA,NA,8.96944373105251e-16,0,NA
+"ADF","Gıda aylık","düzey c bic",0,NA,NA,NA,3.54038881855145e-16,0,NA
+"ADF","Gıda aylık","düzey c aic",0,NA,NA,NA,2.06204834554339e-15,0,NA
+"ADF","Gıda aylık","düzey ct 0",0,NA,NA,NA,3.24829188239604e-16,0,NA
+"ADF","Gıda aylık","düzey ct 1",0,NA,NA,NA,0,0,NA
+"ADF","Gıda aylık","düzey ct 4",0,NA,NA,NA,2.53942656138464e-16,0,NA
+"ADF","Gıda aylık","düzey ct bic",0,NA,NA,NA,3.24829188239604e-16,0,NA
+"ADF","Gıda aylık","düzey ct aic",0,NA,NA,NA,9.62222809432609e-16,0,NA
+"ADF","Gıda aylık","fark c 0",0,NA,NA,NA,3.20815583766686e-16,0,NA
+"ADF","Gıda aylık","fark c 1",0,NA,NA,NA,4.10146166127996e-16,0,NA
+"ADF","Gıda aylık","fark c 4",0,NA,NA,NA,2.98187685746229e-16,0,NA
+"ADF","Gıda aylık","fark c bic",0,NA,NA,NA,5.09168129007005e-15,0,NA
+"ADF","Gıda aylık","fark c aic",0,NA,NA,NA,5.09168129007005e-15,0,NA
+"ADF","Gıda aylık","fark ct 0",0,NA,NA,NA,3.21440989382299e-16,0,NA
+"ADF","Gıda aylık","fark ct 1",0,NA,NA,NA,2.05467221041137e-16,0,NA
+"ADF","Gıda aylık","fark ct 4",0,NA,NA,NA,7.46660800737412e-16,0,NA
+"ADF","Gıda aylık","fark ct bic",0,NA,NA,NA,5.45329940105841e-15,0,NA
+"ADF","Gıda aylık","fark ct aic",0,NA,NA,NA,5.45329940105841e-15,0,NA
+"ADF","TÜFE aylık son 60","düzey c 0",0,NA,NA,NA,1.2634416934685e-15,0,NA
+"ADF","TÜFE aylık son 60","düzey c 1",0,NA,NA,NA,1.56149762298065e-16,0,NA
+"ADF","TÜFE aylık son 60","düzey c 4",0,NA,NA,NA,3.57777621674461e-16,0,NA
+"ADF","TÜFE aylık son 60","düzey c bic",0,NA,NA,NA,1.2634416934685e-15,0,NA
+"ADF","TÜFE aylık son 60","düzey c aic",0,NA,NA,NA,2.05189722832706e-16,0,NA
+"ADF","TÜFE aylık son 60","düzey ct 0",0,NA,NA,NA,1.32005015324809e-15,0,NA
+"ADF","TÜFE aylık son 60","düzey ct 1",0,NA,NA,NA,5.59783931291507e-16,0,NA
+"ADF","TÜFE aylık son 60","düzey ct 4",0,NA,NA,NA,6.22814015428516e-16,0,NA
+"ADF","TÜFE aylık son 60","düzey ct bic",0,NA,NA,NA,1.32005015324809e-15,0,NA
+"ADF","TÜFE aylık son 60","düzey ct aic",0,NA,NA,NA,0,0,NA
+"ADF","TÜFE aylık son 60","fark c 0",0,NA,NA,NA,7.76818764397309e-16,0,NA
+"ADF","TÜFE aylık son 60","fark c 1",0,NA,NA,NA,0,0,NA
+"ADF","TÜFE aylık son 60","fark c 4",0,NA,NA,NA,1.3870896895737e-16,0,NA
+"ADF","TÜFE aylık son 60","fark c bic",0,NA,NA,NA,1.3870896895737e-16,0,NA
+"ADF","TÜFE aylık son 60","fark c aic",0,NA,NA,NA,1.3870896895737e-16,0,NA
+"ADF","TÜFE aylık son 60","fark ct 0",0,NA,NA,NA,7.77396402312562e-16,0,NA
+"ADF","TÜFE aylık son 60","fark ct 1",0,NA,NA,NA,4.09271230292746e-16,0,NA
+"ADF","TÜFE aylık son 60","fark ct 4",0,NA,NA,NA,2.80140771757393e-16,0,NA
+"ADF","TÜFE aylık son 60","fark ct bic",0,NA,NA,NA,2.80140771757393e-16,0,NA
+"ADF","TÜFE aylık son 60","fark ct aic",0,NA,NA,NA,2.80140771757393e-16,0,NA
+"ADF","yapay rastgele yürüyüş 0","düzey c 0",0,NA,NA,NA,3.33066907387547e-16,0,NA
+"ADF","yapay rastgele yürüyüş 0","düzey c 1",0,NA,NA,NA,2.22044604925031e-16,0,NA
+"ADF","yapay rastgele yürüyüş 0","düzey c 4",0,NA,NA,NA,4.44089209850063e-16,0,NA
+"ADF","yapay rastgele yürüyüş 0","düzey c bic",0,NA,NA,NA,3.33066907387547e-16,0,NA
+"ADF","yapay rastgele yürüyüş 0","düzey c aic",0,NA,NA,NA,3.33066907387547e-16,0,NA
+"ADF","yapay rastgele yürüyüş 0","düzey ct 0",0,NA,NA,NA,1.47784738902866e-16,0,NA
+"ADF","yapay rastgele yürüyüş 0","düzey ct 1",0,NA,NA,NA,0,0,NA
+"ADF","yapay rastgele yürüyüş 0","düzey ct 4",0,NA,NA,NA,7.45772245911428e-16,0,NA
+"ADF","yapay rastgele yürüyüş 0","düzey ct bic",0,NA,NA,NA,1.47784738902866e-16,0,NA
+"ADF","yapay rastgele yürüyüş 0","düzey ct aic",0,NA,NA,NA,0,0,NA
+"ADF","yapay rastgele yürüyüş 0","fark c 0",0,NA,NA,NA,2.39057530572239e-16,0,NA
+"ADF","yapay rastgele yürüyüş 0","fark c 1",0,NA,NA,NA,0,0,NA
+"ADF","yapay rastgele yürüyüş 0","fark c 4",0,NA,NA,NA,3.72494795360713e-16,0,NA
+"ADF","yapay rastgele yürüyüş 0","fark c bic",0,NA,NA,NA,2.39057530572239e-16,0,NA
+"ADF","yapay rastgele yürüyüş 0","fark c aic",0,NA,NA,NA,2.39057530572239e-16,0,NA
+"ADF","yapay rastgele yürüyüş 0","fark ct 0",0,NA,NA,NA,2.39582433005752e-16,0,NA
+"ADF","yapay rastgele yürüyüş 0","fark ct 1",0,NA,NA,NA,1.56586516521685e-16,0,NA
+"ADF","yapay rastgele yürüyüş 0","fark ct 4",0,NA,NA,NA,7.58207012762555e-16,0,NA
+"ADF","yapay rastgele yürüyüş 0","fark ct bic",0,NA,NA,NA,2.39582433005752e-16,0,NA
+"ADF","yapay rastgele yürüyüş 0","fark ct aic",0,NA,NA,NA,2.39582433005752e-16,0,NA
+"ADF","yapay AR(0.5) 1","düzey c 0",0,NA,NA,NA,2.72499255096783e-16,0,NA
+"ADF","yapay AR(0.5) 1","düzey c 1",0,NA,NA,NA,3.39853169113456e-16,0,NA
+"ADF","yapay AR(0.5) 1","düzey c 4",0,NA,NA,NA,0,0,NA
+"ADF","yapay AR(0.5) 1","düzey c bic",0,NA,NA,NA,2.72499255096783e-16,0,NA
+"ADF","yapay AR(0.5) 1","düzey c aic",0,NA,NA,NA,2.72499255096783e-16,0,NA
+"ADF","yapay AR(0.5) 1","düzey ct 0",0,NA,NA,NA,0,0,NA
+"ADF","yapay AR(0.5) 1","düzey ct 1",0,NA,NA,NA,3.33670471722567e-16,0,NA
+"ADF","yapay AR(0.5) 1","düzey ct 4",0,NA,NA,NA,3.36158290651878e-16,0,NA
+"ADF","yapay AR(0.5) 1","düzey ct bic",0,NA,NA,NA,0,0,NA
+"ADF","yapay AR(0.5) 1","düzey ct aic",0,NA,NA,NA,0,0,NA
+"ADF","yapay AR(0.5) 1","fark c 0",0,NA,NA,NA,0,0,NA
+"ADF","yapay AR(0.5) 1","fark c 1",0,NA,NA,NA,1.73207039205197e-16,0,NA
+"ADF","yapay AR(0.5) 1","fark c 4",0,NA,NA,NA,3.97760769523556e-16,0,NA
+"ADF","yapay AR(0.5) 1","fark c bic",0,NA,NA,NA,0,0,NA
+"ADF","yapay AR(0.5) 1","fark c aic",0,NA,NA,NA,2.63587214867357e-16,0,NA
+"ADF","yapay AR(0.5) 1","fark ct 0",0,NA,NA,NA,1.20367129897622e-16,0,NA
+"ADF","yapay AR(0.5) 1","fark ct 1",0,NA,NA,NA,5.21533832498851e-16,0,NA
+"ADF","yapay AR(0.5) 1","fark ct 4",0,NA,NA,NA,3.97433789936208e-16,0,NA
+"ADF","yapay AR(0.5) 1","fark ct bic",0,NA,NA,NA,1.20367129897622e-16,0,NA
+"ADF","yapay AR(0.5) 1","fark ct aic",0,NA,NA,NA,1.31966356362333e-16,0,NA
+"ADF","yapay rastgele yürüyüş 2","düzey c 0",0,NA,NA,NA,1.48704306330441e-15,0,NA
+"ADF","yapay rastgele yürüyüş 2","düzey c 1",0,NA,NA,NA,1.70433210405916e-16,0,NA
+"ADF","yapay rastgele yürüyüş 2","düzey c 4",0,NA,NA,NA,6.2791835079881e-16,0,NA
+"ADF","yapay rastgele yürüyüş 2","düzey c bic",0,NA,NA,NA,1.48704306330441e-15,0,NA
+"ADF","yapay rastgele yürüyüş 2","düzey c aic",0,NA,NA,NA,1.48704306330441e-15,0,NA
+"ADF","yapay rastgele yürüyüş 2","düzey ct 0",0,NA,NA,NA,1.14014622268504e-15,0,NA
+"ADF","yapay rastgele yürüyüş 2","düzey ct 1",0,NA,NA,NA,3.60594003506399e-16,0,NA
+"ADF","yapay rastgele yürüyüş 2","düzey ct 4",0,NA,NA,NA,1.32313491041648e-16,0,NA
+"ADF","yapay rastgele yürüyüş 2","düzey ct bic",0,NA,NA,NA,1.14014622268504e-15,0,NA
+"ADF","yapay rastgele yürüyüş 2","düzey ct aic",0,NA,NA,NA,1.14014622268504e-15,0,NA
+"ADF","yapay rastgele yürüyüş 2","fark c 0",0,NA,NA,NA,0,0,NA
+"ADF","yapay rastgele yürüyüş 2","fark c 1",0,NA,NA,NA,3.51961788254982e-16,0,NA
+"ADF","yapay rastgele yürüyüş 2","fark c 4",0,NA,NA,NA,4.25065042886194e-16,0,NA
+"ADF","yapay rastgele yürüyüş 2","fark c bic",0,NA,NA,NA,0,0,NA
+"ADF","yapay rastgele yürüyüş 2","fark c aic",0,NA,NA,NA,3.51961788254982e-16,0,NA
+"ADF","yapay rastgele yürüyüş 2","fark ct 0",0,NA,NA,NA,2.73523389535785e-16,0,NA
+"ADF","yapay rastgele yürüyüş 2","fark ct 1",0,NA,NA,NA,1.72307141369983e-16,0,NA
+"ADF","yapay rastgele yürüyüş 2","fark ct 4",0,NA,NA,NA,0,0,NA
+"ADF","yapay rastgele yürüyüş 2","fark ct bic",0,NA,NA,NA,2.73523389535785e-16,0,NA
+"ADF","yapay rastgele yürüyüş 2","fark ct aic",0,NA,NA,NA,1.72307141369983e-16,0,NA
+"ADF","yapay AR(0.5) 3","düzey c 0",0,NA,NA,NA,1.16985595958639e-16,0,NA
+"ADF","yapay AR(0.5) 3","düzey c 1",0,NA,NA,NA,4.0253388027291e-16,0,NA
+"ADF","yapay AR(0.5) 3","düzey c 4",0,NA,NA,NA,0,0,NA
+"ADF","yapay AR(0.5) 3","düzey c bic",0,NA,NA,NA,1.16985595958639e-16,0,NA
+"ADF","yapay AR(0.5) 3","düzey c aic",0,NA,NA,NA,1.16985595958639e-16,0,NA
+"ADF","yapay AR(0.5) 3","düzey ct 0",0,NA,NA,NA,1.17194439086558e-16,0,NA
+"ADF","yapay AR(0.5) 3","düzey ct 1",0,NA,NA,NA,4.03052108353574e-16,0,NA
+"ADF","yapay AR(0.5) 3","düzey ct 4",0,NA,NA,NA,0,0,NA
+"ADF","yapay AR(0.5) 3","düzey ct bic",0,NA,NA,NA,1.17194439086558e-16,0,NA
+"ADF","yapay AR(0.5) 3","düzey ct aic",0,NA,NA,NA,1.17194439086558e-16,0,NA
+"ADF","yapay AR(0.5) 3","fark c 0",0,NA,NA,NA,6.03705535375145e-16,0,NA
+"ADF","yapay AR(0.5) 3","fark c 1",0,NA,NA,NA,1.37683902493166e-16,0,NA
+"ADF","yapay AR(0.5) 3","fark c 4",0,NA,NA,NA,4.03449213988078e-16,0,NA
+"ADF","yapay AR(0.5) 3","fark c bic",0,NA,NA,NA,6.03705535375145e-16,0,NA
+"ADF","yapay AR(0.5) 3","fark c aic",0,NA,NA,NA,1.92376742872792e-16,0,NA
+"ADF","yapay AR(0.5) 3","fark ct 0",0,NA,NA,NA,8.06861188642573e-16,0,NA
+"ADF","yapay AR(0.5) 3","fark ct 1",0,NA,NA,NA,1.38033478928856e-16,0,NA
+"ADF","yapay AR(0.5) 3","fark ct 4",0,NA,NA,NA,2.02212884147775e-16,0,NA
+"ADF","yapay AR(0.5) 3","fark ct bic",0,NA,NA,NA,8.06861188642573e-16,0,NA
+"ADF","yapay AR(0.5) 3","fark ct aic",0,NA,NA,NA,1.92864869260185e-16,0,NA
+"KPSS","TÜFE yıllık","düzey c auto",0,NA,NA,NA,7.61651718494849e-16,NA,NA
+"KPSS","TÜFE yıllık","düzey c 0",0,NA,NA,NA,7.91579982172198e-16,NA,NA
+"KPSS","TÜFE yıllık","düzey c 5",0,NA,NA,NA,7.61651718494849e-16,NA,NA
+"KPSS","TÜFE yıllık","düzey ct auto",0,NA,NA,NA,3.88578058618805e-16,NA,NA
+"KPSS","TÜFE yıllık","düzey ct 0",0,NA,NA,NA,1.01008229215504e-15,NA,NA
+"KPSS","TÜFE yıllık","düzey ct 5",0,NA,NA,NA,3.88578058618805e-16,NA,NA
+"KPSS","TÜFE yıllık","fark c auto",0,NA,NA,NA,2.77555756156289e-17,NA,NA
+"KPSS","TÜFE yıllık","fark c 0",0,NA,NA,NA,8.32667268468867e-17,NA,NA
+"KPSS","TÜFE yıllık","fark c 5",0,NA,NA,NA,2.77555756156289e-17,NA,NA
+"KPSS","TÜFE yıllık","fark ct auto",0,NA,NA,NA,2.08166817117217e-17,NA,NA
+"KPSS","TÜFE yıllık","fark ct 0",0,NA,NA,NA,2.77555756156289e-17,NA,NA
+"KPSS","TÜFE yıllık","fark ct 5",0,NA,NA,NA,2.08166817117217e-17,NA,NA
+"KPSS","Yİ-ÜFE yıllık","düzey c auto",0,NA,NA,NA,6.43035001835104e-16,NA,NA
+"KPSS","Yİ-ÜFE yıllık","düzey c 0",0,NA,NA,NA,4.02921419256419e-16,NA,NA
+"KPSS","Yİ-ÜFE yıllık","düzey c 5",0,NA,NA,NA,5.69992732871237e-16,NA,NA
+"KPSS","Yİ-ÜFE yıllık","düzey ct auto",0,NA,NA,NA,5.55111512312578e-17,NA,NA
+"KPSS","Yİ-ÜFE yıllık","düzey ct 0",0,NA,NA,NA,1.11022302462516e-16,NA,NA
+"KPSS","Yİ-ÜFE yıllık","düzey ct 5",0,NA,NA,NA,2.77555756156289e-17,NA,NA
+"KPSS","Yİ-ÜFE yıllık","fark c auto",0,NA,NA,NA,1.38777878078145e-17,NA,NA
+"KPSS","Yİ-ÜFE yıllık","fark c 0",0,NA,NA,NA,5.55111512312578e-17,NA,NA
+"KPSS","Yİ-ÜFE yıllık","fark c 5",0,NA,NA,NA,2.08166817117217e-17,NA,NA
+"KPSS","Yİ-ÜFE yıllık","fark ct auto",0,NA,NA,NA,1.38777878078145e-17,NA,NA
+"KPSS","Yİ-ÜFE yıllık","fark ct 0",0,NA,NA,NA,2.77555756156289e-17,NA,NA
+"KPSS","Yİ-ÜFE yıllık","fark ct 5",0,NA,NA,NA,1.38777878078145e-17,NA,NA
+"KPSS","TÜFE B yıllık","düzey c auto",0,NA,NA,NA,1.77497815460113e-16,NA,NA
+"KPSS","TÜFE B yıllık","düzey c 0",0,NA,NA,NA,3.65501231590342e-16,NA,NA
+"KPSS","TÜFE B yıllık","düzey c 5",0,NA,NA,NA,1.77497815460113e-16,NA,NA
+"KPSS","TÜFE B yıllık","düzey ct auto",0,NA,NA,NA,1.11022302462516e-16,NA,NA
+"KPSS","TÜFE B yıllık","düzey ct 0",0,NA,NA,NA,3.95963603313887e-16,NA,NA
+"KPSS","TÜFE B yıllık","düzey ct 5",0,NA,NA,NA,1.11022302462516e-16,NA,NA
+"KPSS","TÜFE B yıllık","fark c auto",0,NA,NA,NA,1.38777878078145e-17,NA,NA
+"KPSS","TÜFE B yıllık","fark c 0",0,NA,NA,NA,2.77555756156289e-17,NA,NA
+"KPSS","TÜFE B yıllık","fark c 5",0,NA,NA,NA,1.38777878078145e-17,NA,NA
+"KPSS","TÜFE B yıllık","fark ct auto",0,NA,NA,NA,1.38777878078145e-17,NA,NA
+"KPSS","TÜFE B yıllık","fark ct 0",0,NA,NA,NA,2.77555756156289e-17,NA,NA
+"KPSS","TÜFE B yıllık","fark ct 5",0,NA,NA,NA,1.38777878078145e-17,NA,NA
+"KPSS","Gıda aylık","düzey c auto",0,NA,NA,NA,4.36456869811018e-16,NA,NA
+"KPSS","Gıda aylık","düzey c 0",0,NA,NA,NA,1.25090162200337e-16,NA,NA
+"KPSS","Gıda aylık","düzey c 5",0,NA,NA,NA,4.36456869811018e-16,NA,NA
+"KPSS","Gıda aylık","düzey ct auto",0,NA,NA,NA,2.77555756156289e-17,NA,NA
+"KPSS","Gıda aylık","düzey ct 0",0,NA,NA,NA,1.11022302462516e-16,NA,NA
+"KPSS","Gıda aylık","düzey ct 5",0,NA,NA,NA,2.77555756156289e-17,NA,NA
+"KPSS","Gıda aylık","fark c auto",0,NA,NA,NA,1.73472347597681e-18,NA,NA
+"KPSS","Gıda aylık","fark c 0",0,NA,NA,NA,4.33680868994202e-19,NA,NA
+"KPSS","Gıda aylık","fark c 5",0,NA,NA,NA,1.73472347597681e-18,NA,NA
+"KPSS","Gıda aylık","fark ct auto",0,NA,NA,NA,1.21430643318376e-17,NA,NA
+"KPSS","Gıda aylık","fark ct 0",0,NA,NA,NA,3.46944695195361e-18,NA,NA
+"KPSS","Gıda aylık","fark ct 5",0,NA,NA,NA,1.21430643318376e-17,NA,NA
+"KPSS","TÜFE aylık son 60","düzey c auto",0,NA,NA,NA,4.44089209850063e-16,NA,NA
+"KPSS","TÜFE aylık son 60","düzey c 0",0,NA,NA,NA,4.62753892184336e-16,NA,NA
+"KPSS","TÜFE aylık son 60","düzey c 5",0,NA,NA,NA,3.33066907387547e-16,NA,NA
+"KPSS","TÜFE aylık son 60","düzey ct auto",0,NA,NA,NA,8.32667268468867e-17,NA,NA
+"KPSS","TÜFE aylık son 60","düzey ct 0",0,NA,NA,NA,1.66533453693773e-16,NA,NA
+"KPSS","TÜFE aylık son 60","düzey ct 5",0,NA,NA,NA,6.93889390390723e-17,NA,NA
+"KPSS","TÜFE aylık son 60","fark c auto",0,NA,NA,NA,2.77555756156289e-17,NA,NA
+"KPSS","TÜFE aylık son 60","fark c 0",0,NA,NA,NA,0,NA,NA
+"KPSS","TÜFE aylık son 60","fark c 5",0,NA,NA,NA,8.32667268468867e-17,NA,NA
+"KPSS","TÜFE aylık son 60","fark ct auto",0,NA,NA,NA,6.93889390390723e-17,NA,NA
+"KPSS","TÜFE aylık son 60","fark ct 0",0,NA,NA,NA,2.77555756156289e-17,NA,NA
+"KPSS","TÜFE aylık son 60","fark ct 5",0,NA,NA,NA,8.32667268468867e-17,NA,NA
+"KPSS","yapay rastgele yürüyüş 0","düzey c auto",0,NA,NA,NA,7.0481645974494e-16,NA,NA
+"KPSS","yapay rastgele yürüyüş 0","düzey c 0",0,NA,NA,NA,9.8909756824242e-16,NA,NA
+"KPSS","yapay rastgele yürüyüş 0","düzey c 5",0,NA,NA,NA,8.50140940954574e-16,NA,NA
+"KPSS","yapay rastgele yürüyüş 0","düzey ct auto",0,NA,NA,NA,2.77555756156289e-17,NA,NA
+"KPSS","yapay rastgele yürüyüş 0","düzey ct 0",0,NA,NA,NA,1.66533453693773e-16,NA,NA
+"KPSS","yapay rastgele yürüyüş 0","düzey ct 5",0,NA,NA,NA,5.55111512312578e-17,NA,NA
+"KPSS","yapay rastgele yürüyüş 0","fark c auto",0,NA,NA,NA,0,NA,NA
+"KPSS","yapay rastgele yürüyüş 0","fark c 0",0,NA,NA,NA,0,NA,NA
+"KPSS","yapay rastgele yürüyüş 0","fark c 5",0,NA,NA,NA,0,NA,NA
+"KPSS","yapay rastgele yürüyüş 0","fark ct auto",0,NA,NA,NA,1.38777878078145e-17,NA,NA
+"KPSS","yapay rastgele yürüyüş 0","fark ct 0",0,NA,NA,NA,0,NA,NA
+"KPSS","yapay rastgele yürüyüş 0","fark ct 5",0,NA,NA,NA,0,NA,NA
+"KPSS","yapay AR(0.5) 1","düzey c auto",0,NA,NA,NA,8.32667268468867e-17,NA,NA
+"KPSS","yapay AR(0.5) 1","düzey c 0",0,NA,NA,NA,1.11022302462516e-16,NA,NA
+"KPSS","yapay AR(0.5) 1","düzey c 5",0,NA,NA,NA,0,NA,NA
+"KPSS","yapay AR(0.5) 1","düzey ct auto",0,NA,NA,NA,0,NA,NA
+"KPSS","yapay AR(0.5) 1","düzey ct 0",0,NA,NA,NA,1.38777878078145e-17,NA,NA
+"KPSS","yapay AR(0.5) 1","düzey ct 5",0,NA,NA,NA,6.93889390390723e-18,NA,NA
+"KPSS","yapay AR(0.5) 1","fark c auto",0,NA,NA,NA,0,NA,NA
+"KPSS","yapay AR(0.5) 1","fark c 0",0,NA,NA,NA,0,NA,NA
+"KPSS","yapay AR(0.5) 1","fark c 5",0,NA,NA,NA,0,NA,NA
+"KPSS","yapay AR(0.5) 1","fark ct auto",0,NA,NA,NA,1.38777878078145e-17,NA,NA
+"KPSS","yapay AR(0.5) 1","fark ct 0",0,NA,NA,NA,5.20417042793042e-18,NA,NA
+"KPSS","yapay AR(0.5) 1","fark ct 5",0,NA,NA,NA,6.93889390390723e-18,NA,NA
+"KPSS","yapay rastgele yürüyüş 2","düzey c auto",0,NA,NA,NA,1.66581616033368e-16,NA,NA
+"KPSS","yapay rastgele yürüyüş 2","düzey c 0",0,NA,NA,NA,2.86561329760195e-16,NA,NA
+"KPSS","yapay rastgele yürüyüş 2","düzey c 5",0,NA,NA,NA,1.97042169427459e-16,NA,NA
+"KPSS","yapay rastgele yürüyüş 2","düzey ct auto",0,NA,NA,NA,3.33066907387547e-16,NA,NA
+"KPSS","yapay rastgele yürüyüş 2","düzey ct 0",0,NA,NA,NA,1.08152315315543e-15,NA,NA
+"KPSS","yapay rastgele yürüyüş 2","düzey ct 5",0,NA,NA,NA,2.77555756156289e-16,NA,NA
+"KPSS","yapay rastgele yürüyüş 2","fark c auto",0,NA,NA,NA,1.66533453693773e-16,NA,NA
+"KPSS","yapay rastgele yürüyüş 2","fark c 0",0,NA,NA,NA,1.38777878078145e-16,NA,NA
+"KPSS","yapay rastgele yürüyüş 2","fark c 5",0,NA,NA,NA,2.4980018054066e-16,NA,NA
+"KPSS","yapay rastgele yürüyüş 2","fark ct auto",0,NA,NA,NA,4.16333634234434e-17,NA,NA
+"KPSS","yapay rastgele yürüyüş 2","fark ct 0",0,NA,NA,NA,1.38777878078145e-17,NA,NA
+"KPSS","yapay rastgele yürüyüş 2","fark ct 5",0,NA,NA,NA,4.16333634234434e-17,NA,NA
+"KPSS","yapay AR(0.5) 3","düzey c auto",0,NA,NA,NA,4.16333634234434e-17,NA,NA
+"KPSS","yapay AR(0.5) 3","düzey c 0",0,NA,NA,NA,8.32667268468867e-17,NA,NA
+"KPSS","yapay AR(0.5) 3","düzey c 5",0,NA,NA,NA,4.16333634234434e-17,NA,NA
+"KPSS","yapay AR(0.5) 3","düzey ct auto",0,NA,NA,NA,0,NA,NA
+"KPSS","yapay AR(0.5) 3","düzey ct 0",0,NA,NA,NA,2.77555756156289e-17,NA,NA
+"KPSS","yapay AR(0.5) 3","düzey ct 5",0,NA,NA,NA,1.38777878078145e-17,NA,NA
+"KPSS","yapay AR(0.5) 3","fark c auto",0,NA,NA,NA,6.93889390390723e-18,NA,NA
+"KPSS","yapay AR(0.5) 3","fark c 0",0,NA,NA,NA,1.73472347597681e-18,NA,NA
+"KPSS","yapay AR(0.5) 3","fark c 5",0,NA,NA,NA,0,NA,NA
+"KPSS","yapay AR(0.5) 3","fark ct auto",0,NA,NA,NA,3.46944695195361e-18,NA,NA
+"KPSS","yapay AR(0.5) 3","fark ct 0",0,NA,NA,NA,2.60208521396521e-18,NA,NA
+"KPSS","yapay AR(0.5) 3","fark ct 5",0,NA,NA,NA,8.67361737988404e-18,NA,NA

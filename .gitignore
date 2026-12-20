@@ -1,0 +1,20 @@
+# Ekran görüntüleri ve geçici çıktılar (kök ve doğrulama klasörü)
+/*.png
+/*.jpg
+/*.pdf
+/*.zip
+/dogrulama/*.png
+/dogrulama/*.pdf
+/dogrulama/*.svg
+/dogrulama/r_kontrol/js_sonuc.json
+# Deneme paketindeki derleme kopyaları (dist/ asıl çıktıdır)
+/deneme/*.html
+!/deneme/Deneme-Rehberi-ve-Form.html
+node_modules/
+# Ham TÜİK belgeleri (PDF, Excel) yeniden dağıtılmaz; indirme bağlantıları dogrulama/resmi/KAYNAK.md içinde.
+# Depoya yalnız betiklerle üretilen CSV'ler girer.
+/dogrulama/resmi/*.pdf
+/dogrulama/resmi/*.xls
+/dogrulama/resmi/*.xlsx
+/dogrulama/resmi/metodoloji_*.txt
+/.impeccable/

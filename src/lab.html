@@ -1,0 +1,189 @@
+<main id="laboratuvar" hidden>
+  <div class="ana-ic">
+    <header class="ana-bas">
+      <div><div class="ana-ust">İKTİSAT LAB &nbsp; / &nbsp; ARAŞTIRMA</div>
+        <h1 id="labBaslik">Seri karşılaştırması</h1></div>
+      <div class="lab-seg" role="group" aria-label="Görünüm">
+        <button id="btnKiyas" aria-pressed="true">Karşılaştırma</button>
+        <button id="btnModel" aria-pressed="false">Ekonometri</button>
+      </div>
+    </header>
+    <div class="lab-yer">
+      <div class="lab-sol">
+      <button id="labAc" aria-controls="labAyar" aria-expanded="false">Seriler ve dönem <span aria-hidden="true">⌄</span></button>
+      <aside class="lab-sec" id="labAyar" aria-label="Seri ve dönem ayarları">
+        <h2>Seriler</h2>
+        <label for="labSet">Hazır seçim</label>
+        <select id="labSet"></select>
+        <div class="lab-ikili">
+          <label>Sıklık<select id="labSiklik"><option value="ay">Aylık</option><option value="ceyrek">Çeyreklik</option></select></label>
+          <label>Ölçü<select id="labTur"></select></label>
+        </div>
+        <div id="labSeri"></div>
+        <button id="labEkle" class="lab-tam">+ Seri ekle</button>
+        <button id="labVeri" class="lab-link">Kendi tablomu kullan ↗</button>
+        <label id="labBirimKutu" hidden>Ortak birim<input id="labBirim" maxlength="30" placeholder="Ör. TL"></label>
+        <div class="lab-ayir">
+          <h2>Dönem</h2>
+          <div class="lab-ikili">
+            <label>Başlangıç<select id="labBas"></select></label>
+            <label>Bitiş<select id="labSon"></select></label>
+          </div>
+          <div id="labSure" role="group" aria-label="Hızlı tarih seçimi"></div>
+        </div>
+        <div id="labEk"></div>
+        <button id="labDon">Sonuçları göster ↑</button>
+      </aside>
+      </div>
+      <div class="lab-icerik">
+        <div id="labHata" role="alert" hidden></div>
+        <section class="lab-kart" id="labKiyas" aria-label="Grafik ve dönem özeti">
+          <header class="lab-satir"><h2 id="labAd"></h2><span id="labAralik"></span></header>
+          <div id="labAnlik" aria-live="polite"></div>
+          <div id="labCiz" role="group" tabindex="0" aria-label="Değerler için sağ ve sol ok tuşlarını kullan"></div>
+          <div class="lab-satir lab-alt"><span id="labOrtak"></span>
+            <div class="lab-butonlar">
+              <button id="labAtolye">Atölyede düzenle</button>
+              <button id="labCsv">CSV</button>
+              <button id="labYayin">Akademik grafik</button>
+            </div>
+          </div>
+        </section>
+        <section class="lab-kart" id="labOzet">
+          <header class="lab-satir"><h2>Dönem özeti</h2><span id="labOlcu"></span></header>
+          <div class="lab-tablo lab-dikey" id="labDeger"></div>
+          <details><summary>Dönemlerin tamamı</summary><div class="lab-tablo" id="labTablo"></div></details>
+        </section>
+        <section id="labModel" hidden>
+          <div class="lab-kart">
+            <div class="lab-satir">
+              <div class="lab-seg" id="mMenu" role="group" aria-label="Ekonometrik yöntem">
+                <button data-model="ols" aria-pressed="true">Regresyon</button>
+                <button data-model="kor" aria-pressed="false">Korelasyon</button>
+                <button data-model="adf" aria-pressed="false">Durağanlık</button>
+              </div>
+              <div class="lab-butonlar"><button id="mCsv">CSV</button><button id="mRapor">PDF</button></div>
+            </div>
+            <div id="mAyar">
+              <label class="lab-campo" id="mYBas"><span>Bağımlı seri (Y)</span><select id="mY"></select></label>
+              <label class="lab-campo" data-yontem="ols kor">X gecikmesi<select id="mGec"></select></label>
+              <label class="lab-campo" data-yontem="ols">Standart hata<select id="mSH"><option value="klasik">Klasik</option><option value="hc1">HC1</option><option value="hac">Newey–West</option></select></label>
+              <label class="lab-campo" id="mBantKutu">HAC gecikmesi<select id="mBant"></select></label>
+              <label class="lab-campo" data-yontem="adf">Deterministik terim<select id="mTrend"><option value="c">Sabit</option><option value="ct">Sabit ve trend</option></select></label>
+              <label class="lab-campo" data-yontem="adf">ADF gecikmesi<select id="mP"></select></label>
+              <label class="lab-campo" data-yontem="adf">KPSS bant genişliği<select id="mK"></select></label>
+              <label class="lab-campo" data-yontem="ols adf kor">İşlenen veri<select id="mFark"><option value="0">Seçilen ölçü</option><option value="1">Birinci fark</option></select></label>
+              <label class="lab-campo" data-yontem="kor">Örneklem<select id="mOrtak"><option value="cift">Seri çifti</option><option value="tum">Tüm seriler ortak</option></select></label>
+            </div>
+          </div>
+          <div id="mHata" role="alert" class="lab-hata" hidden></div>
+          <div class="lab-kart" id="mCikti">
+            <header class="lab-satir"><h2 id="mBaslik"></h2><span id="mDonem"></span></header>
+            <p id="mAciklama"></p>
+            <div id="mKartlar"></div>
+            <div id="mSonuc" class="lab-tablo"></div>
+            <p id="mYorum"></p>
+            <div id="mCizim">
+              <div class="lab-satir">
+                <h3 id="mGrafikBas"></h3>
+                <div class="lab-seg" id="mGrafikMenu">
+                  <button data-ciz="tahmin">Uyum</button><button data-ciz="artik">Artıklar</button><button data-ciz="sacilim">Saçılım</button>
+                </div>
+              </div>
+              <div class="lab-sekil" id="mGrafik"></div>
+            </div>
+            <details id="mGozlemler"><summary>Gözlem, tahmin ve artıklar</summary><div id="mSatirlar" class="lab-tablo"></div></details>
+            <details id="mBilgi"><summary>Varsayımlar ve hesaplama</summary><p id="mYontem"></p><div id="mKaynak"></div></details>
+          </div>
+        </section>
+        <section class="lab-kart" id="labMeta">
+          <h2>Kaynak ve yöntem</h2>
+          <p id="labNot"></p>
+          <div id="labKaynak"></div>
+          <details><summary>Seri tanımları</summary><ul id="labTanim"></ul></details>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>
+<dialog id="yayin" class="lab-dialog" aria-labelledby="yAd">
+  <header class="lab-satir"><h2 id="yAd">Akademik grafik</h2><button class="lab-btn" id="yKapat" aria-label="Kapat">✕</button></header>
+  <div class="y-govde">
+    <div id="yAyar">
+      <div class="lab-ikili">
+        <label>Şekil numarası<input id="yNo" maxlength="40" value="Şekil 1"></label>
+        <label>Genişlik<select id="yKolon"><option value="2">170 mm</option><option value="1">90 mm</option></select></label>
+      </div>
+      <label>Başlık<input id="yBaslik" maxlength="180" required></label>
+      <label>Birim ve dönem<input id="yAlt" maxlength="180" required></label>
+      <label>Kaynak<textarea id="yKaynak" rows="2" maxlength="500" required></textarea></label>
+      <label>Yöntem ve dipnot<textarea id="yNot" rows="3" maxlength="600"></textarea></label>
+      <label>Hazırlayan veya kurum<input id="yKurum" maxlength="120"></label>
+      <div class="lab-ikili">
+        <label>Renk<select id="yRenk"><option value="renk">Renkli</option><option value="siyah">Siyah-beyaz</option></select></label>
+        <label>PNG çözünürlüğü<select id="yDpi"><option value="300">300 dpi</option><option value="600">600 dpi</option></select></label>
+      </div>
+    </div>
+    <div class="y-sag">
+      <div id="yOnizleme"></div>
+      <p id="yDurum" role="status"></p>
+      <div class="lab-butonlar"><button id="yPng" class="lab-ana">PNG indir</button><button id="ySvg">SVG indir</button><button id="yPdf">PDF / Yazdır</button></div>
+    </div>
+  </div>
+</dialog>
+<div id="yBaski" hidden></div>
+
+<dialog id="alan" class="lab-dialog" aria-labelledby="alanAd">
+  <header class="lab-satir"><h2 id="alanAd">Çalışma alanım</h2><button id="alanKapat" class="lab-btn" aria-label="Kapat">✕</button></header>
+  <div class="lab-seg" id="alanMenu">
+    <button aria-pressed="true" data-alan="kayit">Çalışmalarım</button>
+    <button aria-pressed="false" data-alan="pano">Göstergelerim</button>
+    <button aria-pressed="false" data-alan="yedek">Yedekler</button>
+  </div>
+  <p role="status" id="alanDurum"></p>
+  <div id="alanKayit">
+    <form id="alanForm">
+      <label>Çalışma adı<input id="alanIsim" required maxlength="100" autocomplete="off" placeholder="Ör. Fiyat geçişkenliği"></label>
+      <label>Not<input id="alanNot" maxlength="700" autocomplete="off" placeholder="İsteğe bağlı"></label>
+      <button class="lab-btn lab-ana">Kaydet</button>
+    </form>
+    <p>Girdi tablosu, grafik ve açık analiz ayarları bu tarayıcıda saklanır. Reel ücret hesaplayıcısındaki ücret tutarları kaydedilmez.</p>
+    <div class="lab-satir">
+      <h3 id="alanSayi"></h3>
+      <input id="alanAra" type="search" placeholder="Çalışmalarda ara" aria-label="Çalışmalarda ara">
+    </div>
+    <div id="alanListe"></div>
+  </div>
+  <div id="alanPano" hidden>
+    <p>Genel bakış ekranında görmek istediğin dört yıllık değişim göstergesini sırayla seç.</p>
+    <div id="alanKartlar" class="lab-ikili"></div>
+    <div class="lab-butonlar"><button class="lab-ana" id="panoKaydet">Panoyu kaydet</button><button id="panoSifir">Varsayılana dön</button></div>
+  </div>
+  <div id="alanYedek" hidden>
+    <h3>Çalışmalarımı taşı</h3>
+    <p>JSON yedeği kaydettiğin çalışmaları, favorilerini ve gösterge seçimlerini içerir. Dosya şifrelenmez. Kişisel verilerini yalnız güvendiğin cihazlarda sakla.</p>
+    <div class="lab-butonlar">
+      <button class="lab-ana" id="alanDis">Yedek indir</button>
+      <button id="alanIc">Yedek dosyası seç</button>
+      <input type="file" id="alanDosya" accept=".json,application/json" hidden>
+    </div>
+    <section id="alanOnay" hidden>
+      <p id="alanBilgi"></p>
+      <label><input type="checkbox" id="alanPanoAl"> Gösterge seçimlerini de uygula</label>
+      <div class="lab-butonlar"><button class="lab-ana" id="alanBirlestir">Çalışmalarımı birleştir</button><button id="alanVazgec">Vazgeç</button></div>
+    </section>
+    <h3>Ortak bilgisayar</h3>
+    <p>Üst menüdeki “Baştan başla” yalnızca açık oturumu sıfırlar. Kayıtlı çalışmalarını, favorilerini ve pano ayarlarını bu tarayıcıdan ayrıca silebilirsin.</p>
+    <button class="lab-btn" id="alanTemizle">Kayıtlı çalışmalarımı sil</button>
+  </div>
+</dialog>
+
+<dialog id="sozluk" class="lab-dialog" aria-labelledby="sozlukAd">
+  <header class="lab-satir"><h2 id="sozlukAd">Ekonomi sözlüğü</h2><button id="sozlukKapat" class="lab-btn" aria-label="Kapat">✕</button></header>
+  <p id="sozlukNot"></p>
+  <div class="lab-satir">
+    <h3 id="sozlukSayi"></h3>
+    <input id="sozlukAra" type="search" placeholder="Terim, formül ya da açıklama ara" aria-label="Sözlükte ara" autocomplete="off">
+  </div>
+  <div id="sozlukListe"></div>
+</dialog>

@@ -1,0 +1,9 @@
+İKTİSAT LAB — DENEME PAKETİ (20 Aralık 2026)
+
+1. Deneme-Rehberi-ve-Form.html dosyasını açın. Görevler ve form aynı sayfada.
+2. Görevleri Iktisat-Lab.html dosyasında yapın (çift tıklayın; internet gerekmez).
+3. Formun en altındaki "Cevaplarımı indir" ile aldığınız iktisat-lab-geri-bildirim.txt
+   dosyasını bu paketi gönderen kişiye iletin.
+
+Veriniz ve cevaplarınız bilgisayarınızdan dışarı gönderilmez.
+Araç yapay zekâ araçlarıyla geliştirilmiştir.

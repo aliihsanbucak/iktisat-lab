@@ -1,0 +1,9 @@
+{
+  "name": "iktisat-lab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "İktisat Lab · Çevrimdışı ekonomik veri analizi ve raporlama",
+  "scripts": { "test": "node --test test/", "guncelle": "node guncelle.mjs", "izle": "node guncelle.mjs --izle" },
+  "license": "MIT"
+}

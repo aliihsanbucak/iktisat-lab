@@ -1,0 +1,77 @@
+{
+ "a_cekirdek_eski_tablo": {
+  "aylik": {
+   "karsilastirilan": 251,
+   "birebir": 251,
+   "farklar": []
+  },
+  "aralik": {
+   "karsilastirilan": 240,
+   "birebir": 240,
+   "farklar": []
+  },
+  "yillik": {
+   "karsilastirilan": 240,
+   "birebir": 240,
+   "farklar": []
+  },
+  "ort12": {
+   "karsilastirilan": 229,
+   "birebir": 229,
+   "farklar": []
+  }
+ },
+ "b_eski_yeni_oranlar": {
+  "aylik": {
+   "karsilastirilan": 252,
+   "ayni": 252,
+   "farklar": []
+  },
+  "aralik": {
+   "karsilastirilan": 252,
+   "ayni": 252,
+   "farklar": []
+  },
+  "yillik": {
+   "karsilastirilan": 252,
+   "ayni": 251,
+   "farklar": [
+    "2006-02: eski 8.15 yeni 8.14"
+   ]
+  },
+  "ort12": {
+   "karsilastirilan": 252,
+   "ayni": 252,
+   "farklar": []
+  }
+ },
+ "c_F6_baz_degistirme": {
+  "karsilastirilan": 252,
+  "alti_ondalikta_birebir": 250,
+  "en_buyuk_fark": 0.0001389999999998892,
+  "farklar": [
+   "2005-01: TÜİK 3.596523 araç 3.5966622",
+   "2005-02: TÜİK 3.597387 araç 3.5972905"
+  ]
+ },
+ "c_F9_zincirleme": {
+  "katsayi": 0.031414640531431,
+  "eski_2025_ortalamasi": 3183.2291666666674,
+  "karsilastirilan": 240,
+  "alti_ondalikta_birebir": 238,
+  "en_buyuk_fark": 0.0001389999999998892
+ },
+ "c_F9_zincirli_seriden_2026": [
+  "2026-01: yıllık TÜİK 30.65 araç 30.65 | 12ay TÜİK 33.98 araç 33.98",
+  "2026-02: yıllık TÜİK 31.53 araç 31.53 | 12ay TÜİK 33.39 araç 33.39",
+  "2026-03: yıllık TÜİK 30.87 araç 30.87 | 12ay TÜİK 32.82 araç 32.82",
+  "2026-04: yıllık TÜİK 32.37 araç 32.37 | 12ay TÜİK 32.43 araç 32.43",
+  "2026-05: yıllık TÜİK 32.61 araç 32.61 | 12ay TÜİK 32.24 araç 32.24",
+  "2026-06: yıllık TÜİK 32.11 araç 32.11 | 12ay TÜİK 32.03 araç 32.03",
+  "2026-07: yıllık TÜİK 31.75 araç 31.75 | 12ay TÜİK 31.9 araç 31.9",
+  "2026-08: yıllık TÜİK 31.51 araç 31.51 | 12ay TÜİK 31.79 araç 31.79",
+  "2026-09: yıllık TÜİK 29.73 araç 29.73 | 12ay TÜİK 31.49 araç 31.49",
+  "2026-10: yıllık TÜİK 29.77 araç 29.77 | 12ay TÜİK 31.23 araç 31.23",
+  "2026-11: yıllık TÜİK 30.08 araç 30.08 | 12ay TÜİK 31.13 araç 31.13"
+ ]
+}
