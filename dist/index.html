@@ -396,12 +396,14 @@ button:disabled { opacity: .4; cursor: not-allowed; }
 .balon .s i { width: 10px; height: 3px; border-radius: 2px; display: inline-block; }
 
 /* Boş sayfa: çizime davet */
-.bos { aspect-ratio: 16 / 9; min-height: 360px; display: grid; place-items: center; text-align: center; padding: 24px; }
+/* aspect-ratio + min-height dar ekranda kutuyu 640 px genişliğe zorluyordu; yükseklik ekrana göre */
+.bos { min-height: clamp(300px, 34vw, 500px); display: grid; place-items: center; text-align: center; padding: 24px; }
 .bos-ic { max-width: 560px; }
 .bos-cizgi { display: block; margin: 0 auto 18px; width: 220px; height: 70px; }
 .bos-cizgi path { fill: none; stroke: var(--mm-kalin); stroke-width: 2; stroke-dasharray: 5 6; }
 .bos p { margin: 0 0 14px; color: var(--soluk); font-size: 14px; }
 .bos-ornekler { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+@media (max-width: 700px) { .bos { padding: 20px 14px; } .bos-cizgi { width: 160px; height: 51px; margin-bottom: 12px; } .bos .ornek-dugme { padding: 8px 12px; font-size: 13px; } }
 .bos .ornek-dugme { background: #fff; color: var(--murekkep); border: 1px solid var(--mm-kalin); font-weight: 600; padding: 8px 14px; font-size: 13.5px; }
 .bos .ornek-dugme:first-child { background: var(--murekkep); color: #fff; border-color: var(--murekkep); }
 .bos .ornek-dugme:hover { border-color: var(--camgobegi-koyu); background: #f1f7fc; }
