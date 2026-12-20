@@ -1,5 +1,8 @@
 # İktisat Lab
 
+**Hemen aç:** [aliihsanbucak.github.io/iktisat-lab](https://aliihsanbucak.github.io/iktisat-lab/) · [English](https://aliihsanbucak.github.io/iktisat-lab/en.html)
+**İnternetsiz kullanmak için:** [Releases](https://github.com/aliihsanbucak/iktisat-lab/releases/latest) sayfasından `Iktisat-Lab.html` dosyasını indirip çift tıklayın. Kurulum yok.
+
 Ekonomik zaman serileri için tarayıcıda çalışan dönüşüm ve grafik aracı. EVDS ya da TÜİK tablosunu yapıştırırsınız; araç yıllık, aylık ve 12 aylık ortalama değişimi hesaplar, reel değere çevirir, baz yılını değiştirir, eski ve yeni bazlı serileri bağlar ve yayına hazır grafik üretir. Veri bilgisayardan çıkmaz.
 
 Aylık ve çeyreklik seriler desteklenir. Çeyreklikte yıllık değişim 4 dönem önceye göredir. Son 4 çeyreğin ortalaması önceki 4 çeyrekle karşılaştırılır. Baz yılı 4 çeyreğin ortalamasıdır. Reel değerde aylık fiyat endeksi üç tam ayın ortalamasıyla çeyreğe çevrilir.
